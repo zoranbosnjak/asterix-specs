@@ -137,12 +137,22 @@ instance ToPandoc (Variation ()) where
                 RepetitiveFx -> "With FX extension bit."
             , tp p var
             ]
-        Explicit mt -> para $ str $ case mt of
-            Nothing                -> "Explicit"
-            Just ReservedExpansion -> "Explicit (ReservedExpansion)"
-            Just SpecialPurpose    -> "Explicit (SpecialPurpose)"
-        Compound lst -> mconcat
-            [ para $ str "Compound"
+        Explicit (ByteSize n) mt -> case mt of
+            Nothing                -> para $ str $
+                sformat ("Explicit " % int) n
+            Just ReservedExpansion -> para $ str $
+                sformat ("Explicit " % int % " (ReservedExpansion)") n
+            Just SpecialPurpose    -> para $ str $
+                sformat ("Explicit " % int % " (SpecialPurpose)") n
+            Just (ExplicitVariation var) -> mconcat
+                [ para $ str $
+                    sformat ("Explicit " % int % " (Variation)") n
+                , tp p var
+                ]
+        Compound mn lst -> mconcat
+            [ para $ str $ case mn of
+                Nothing           -> "Compound"
+                Just (ByteSize n) -> sformat ("Compound " % int) n
             , blockQuote $ mconcat $ fmap f lst
             ]
           where
@@ -270,18 +280,13 @@ toPandoc = \case
         <> mkCategory cat
         <> mkEdition ed
         <> mkDate date
-        <> para (strong "FSPEC byte size" <> ": " <> fspecSize mn)
-        <> header 2 "Items"
-        <> mconcat (fmap mkItem items)
+        <> header 2 "Preamble"
+        <> maybe (para $ emph "None") fromRST mPreamble
+        <> header 2 "Variation"
+        <> tp [] var
       where
-        Expansion cat' title ed date mn items = val
-        fspecSize = \case
-            Just n -> str (sformat int (coerce n :: Int))
-            Nothing -> str "fx"
+        Expansion cat' title ed date mPreamble var = val
         cat = mkCat cat'
-        mkItem = \case
-            Nothing -> para $ emph "Spare"
-            Just nsp -> tp [] nsp
   where
     mkTitle s cat title = str $
         sformat (stext % " " % stext % " - " % stext) s cat (coerce title)

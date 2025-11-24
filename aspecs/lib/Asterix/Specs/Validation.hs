@@ -60,8 +60,12 @@ instance Alignment (Variation a) where
     addedOffset (Repetitive rt variation) = case rt of
         RepetitiveRegular _ -> addedOffset variation
         RepetitiveFx        -> addedOffset variation <> offset8 1
-    addedOffset (Explicit _) = mempty
-    addedOffset (Compound lst) = mconcat $ do
+    addedOffset (Explicit _ met) = case met of
+        Nothing                            -> mempty
+        Just ReservedExpansion             -> mempty
+        Just SpecialPurpose                -> mempty
+        Just (ExplicitVariation variation) -> addedOffset variation
+    addedOffset (Compound _ lst) = mconcat $ do
         lst >>= \case
             Nothing -> pure mempty
             Just item -> pure $ addedOffset item
@@ -100,7 +104,7 @@ findItemByName catalogue (ItemPath (x : xs)) = do
                     Extended lst -> lst >>= \case
                         Just (Item nsp) -> [nsp]
                         _ -> []
-                    Compound lst -> catMaybes lst
+                    Compound _ lst -> catMaybes lst
                     _            -> []
                 byName (NonSpare n _ _ _) = n == y
             nextItem <- find byName candidates
@@ -242,7 +246,9 @@ instance Validate (Variation a) where
         validate (BitSize n, rule)
     validate (Group _ lst) = do
         mapM_ validate lst
-        when (length lst <= 1) "group requires more items"
+        when (length lst <= 1) $ case lst of
+            [Spare _ _] -> pure () -- this is allowed as an exception
+            _           -> "group requires more items"
         when (itemNames lst /= nub (itemNames lst)) "duplicated names"
         forM_ lst $ \case
             Spare _ _ -> pure ()
@@ -265,8 +271,20 @@ instance Validate (Variation a) where
             when (addedOffset variation /= mempty) "variation alignment"
             validate variation
         RepetitiveFx -> validate variation
-    validate (Explicit _) = pure ()
-    validate (Compound items) = do
+    validate v@(Explicit n met) = do
+        when (n < 1) "Unexpected explicit LEN"
+        when (addedOffset v /= mempty) "explicit alignment"
+        case met of
+            Nothing                      -> pure ()
+            Just ReservedExpansion       -> pure ()
+            Just SpecialPurpose          -> pure ()
+            Just (ExplicitVariation var) -> validate var
+    validate (Compound mn items) = do
+        case mn of
+            Nothing -> pure ()
+            Just (ByteSize n) -> do
+                when (n < 1) "Unexpected compound LEN"
+                when (length items > n*8) "insufficient fspec length"
         forM_ items $ \case
             Nothing -> pure ()
             Just nsp@(NonSpare (ItemName name) _ _ _) -> withPreffix name $ do
@@ -274,7 +292,8 @@ instance Validate (Variation a) where
                     throw "alignment error"
         mapM_ validate lst
         when (itemNames lst' /= nub (itemNames lst')) "duplicated names"
-        when (isNothing $ last items) "last element in compound is empty"
+        when (length items > 1 && isNothing (last items))
+            "last element in compound is empty"
       where
         lst = catMaybes items
         lst' = fmap Item lst
@@ -425,22 +444,19 @@ instance Validate Basic where
                 Item nsp -> validateDepItem nsp
             Repetitive _rt variation' -> validateDepItem
                 (NonSpare name title (ContextFree variation') doc)
-            Explicit _ -> pure ()
-            Compound lst -> mapM_ validateDepItem (catMaybes lst)
+            Explicit _n met -> case met of
+                Just (ExplicitVariation variation') -> validateDepItem
+                    (NonSpare name title (ContextFree variation') doc)
+                _ -> pure ()
+            Compound _n lst -> mapM_ validateDepItem (catMaybes lst)
 
 instance Validate Expansion where
-    validate (Expansion cat _title edition date mn items) = do
+    validate (Expansion cat _title edition date _preamble var) = do
         validate cat
         validate edition
         validate date
-        case mn of
-            Nothing -> pure ()
-            Just (ByteSize n) -> do
-                when (length items > n*8) "insufficient fspec length"
-        forM_ (catMaybes items) $ \nsp@(NonSpare (ItemName name) _ _ _) -> do
-            validate nsp
-            withPreffix name $ do
-                when (addedOffset nsp /= mempty) "alignment error"
+        validate var
+        when (addedOffset var /= mempty) "expansion alignment error"
 
 instance Validate Asterix where
     validate = \case

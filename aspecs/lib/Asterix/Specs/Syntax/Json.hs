@@ -223,15 +223,17 @@ instance FromJSON RepetitiveType where
         , ("RepetitiveFx", \o -> parseUnit o >> pure RepetitiveFx)
         ]
 
-instance ToJSON ExplicitType where
+instance ToJSON (ExplicitType ()) where
     toJSON = \case
         ReservedExpansion -> tagged "ReservedExpansion" ()
         SpecialPurpose -> tagged "SpecialPurpose" ()
+        ExplicitVariation var -> tagged "ExplicitVariation" var
 
-instance FromJSON ExplicitType where
+instance FromJSON (ExplicitType ()) where
     parseJSON = untagged "ExplicitType"
         [ ("ReservedExpansion", \o -> parseUnit o >> pure ReservedExpansion)
         , ("SpecialPurpose", \o -> parseUnit o >> pure SpecialPurpose)
+        , ("ExplicitVariation", fmap ExplicitVariation . parseJSON)
         ]
 
 instance ToJSON (Variation ()) where
@@ -246,8 +248,14 @@ instance ToJSON (Variation ()) where
             [ "type" .= t
             , "variation" .= var
             ]
-        Explicit mt -> tagged "Explicit" mt
-        Compound lst -> tagged "Compound" lst
+        Explicit n mt -> tagged "Explicit" $ object
+            [ "byteSize" .= n
+            , "type"     .= mt
+            ]
+        Compound mn lst -> tagged "Compound" $ object
+            [ "fspecByteSize" .= mn
+            , "items" .= lst
+            ]
 
 instance FromJSON (Variation ()) where
     parseJSON = untagged "Variation"
@@ -261,8 +269,14 @@ instance FromJSON (Variation ()) where
           <$> o .: "type"
           <*> o .: "variation"
           )
-        , ("Explicit", fmap Explicit . parseJSON)
-        , ("Compound", fmap Compound . parseJSON)
+        , ("Explicit", withObject "Explicit" $ \o -> Explicit
+          <$> o .: "byteSize"
+          <*> o .: "type"
+          )
+        , ("Compound", withObject "Compound" $ \o -> Compound
+          <$> o .: "fspecByteSize"
+          <*> o .: "items"
+          )
         ]
 
 instance ToJSON (Item ()) where
@@ -386,13 +400,13 @@ instance FromJSON Basic where
         <*> o .: "uap"
 
 instance ToJSON Expansion where
-    toJSON (Expansion cat title ed date fspecByteSize items) = object
+    toJSON (Expansion cat title ed date preamble var) = object
         [ "category" .= cat
         , "title" .= title
         , "edition" .= ed
         , "date" .= date
-        , "fspecByteSize" .= fspecByteSize
-        , "items" .= items
+        , "preamble" .= preamble
+        , "variation" .= var
         ]
 
 instance FromJSON Expansion where
@@ -401,8 +415,8 @@ instance FromJSON Expansion where
         <*> o .: "title"
         <*> o .: "edition"
         <*> o .: "date"
-        <*> o .: "fspecByteSize"
-        <*> o .: "items"
+        <*> o .: "preamble"
+        <*> o .: "variation"
 
 instance ToJSON Asterix where
     toJSON = \case

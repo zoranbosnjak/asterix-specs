@@ -187,7 +187,7 @@ def handle_variation(obj):
     elif t == 'Explicit':
         rv = None
     elif t == 'Compound':
-        rv = [handle_nonspare(i) if i else None for i in cont]
+        rv = [handle_nonspare(i) if i else None for i in cont['items']]
     else:
         raise Exception('unexpected', t)
     return unsplit(t, rv)
@@ -237,8 +237,7 @@ def handle_asterix(obj):
         rv = {
             'category': cont['category'],
             'edition': cont['edition'],
-            'fspecByteSize': cont['fspecByteSize'],
-            'items': [handle_nonspare(i) for i in cont['items']],
+            'variation': handle_variation(cont['variation']),
         }
     else:
         raise Exception('unexpected', t)
