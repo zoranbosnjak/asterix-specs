@@ -83,9 +83,10 @@ data RepetitiveType
     -- Number of repetitions are defined by FX bit value
     | RepetitiveFx
 
-data ExplicitType
+data ExplicitType offset
     = ReservedExpansion
     | SpecialPurpose
+    | ExplicitVariation (Variation offset)
 
 data Variation offset
     -- leaf of the structure
@@ -102,14 +103,15 @@ data Variation offset
     | Repetitive RepetitiveType (Variation offset)
 
     -- item with explicit size
-    | Explicit (Maybe ExplicitType)
+    | Explicit ByteSize (Maybe (ExplicitType offset))
 
     -- list of subitems with FSPEC mechanism
     -- Some subitems may not be defined in which case the respective
     -- presence bit in the first part is always zero
-    | Compound [Maybe (NonSpare offset)]
+    | Compound (Maybe ByteSize) [Maybe (NonSpare offset)]
 
-data NonSpare offset = NonSpare ItemName Title (Rule (Variation offset)) Documentation
+data NonSpare offset
+    = NonSpare ItemName Title (Rule (Variation offset)) Documentation
 
 data Item offset
     = Spare offset BitSize
@@ -150,8 +152,8 @@ data Expansion = Expansion
     , expTitle     :: Title
     , expEdition   :: Edition
     , expDate      :: Date
-    , expFspecSize :: Maybe ByteSize
-    , expItems     :: [Maybe (NonSpare ())]
+    , expPreamble  :: Maybe Text
+    , expVariation :: Variation ()
     }
 
 data Asterix

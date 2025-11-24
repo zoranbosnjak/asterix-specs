@@ -165,6 +165,25 @@ for exact definition.
 
 ## Non-backward compatible changes
 
+### 2026-12-04 - explicit and compound updates
+
+Parent git release: `#1ce53988`
+
+- `ExplicitType` now has additional case (`ExplicitVariation`).
+  Such items are still *explicit*, but with a known nested strucutre
+  (inner `Variation`).
+- `Explicit` variation has additional attribute - byte size of the LEN field.
+  This field is normally 1 byte long, but is now configurable for future
+  asterix extensions.
+- `Compound` item is now allowed to be empty (without any defined item)
+- `Compound` item is generalized to support either regular compound with
+  `FX` mechanism or fixed sized `FSPEC`.
+- `Expansion` specification can also have a preamble.
+- `Expansion` specification is generalized to contain any variation on
+  the top level, not just `compound`.
+
+Changes are required to support `REF062-1.4` and `REF020-1.5`.
+
 ### 2024-11-07 - expansion fspec size
 
 Parent git release: `#f61aad7`

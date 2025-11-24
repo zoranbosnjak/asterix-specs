@@ -99,6 +99,14 @@ blockAfter hdr = do
         n = pred $ unPos i
         i = minimum (getIndent <$> filter (not . null) lst)
 
+-- Helper space parser, depending on current ident level 'i'
+mkSc :: Pos -> Parser ()
+mkSc i = do
+    scn
+    j <- L.indentLevel
+    end <- atEnd
+    bool (fail "unexpected indent") (pure ()) ((j > i) || end)
+
 -- | Parse a list of chunks (all chunks have the same initial indent level).
 parseList :: Parser h -> (Parser () -> Parser a) -> Parser (h, [a])
 parseList parseHeader parseChunk = do
@@ -106,12 +114,7 @@ parseList parseHeader parseChunk = do
     hdr <- parseHeader
     i1 <- lookAhead (scn >> L.indentLevel)
     when (i1 <= i0) $ fail "indent required"
-    let sc' = do
-            scn
-            j <- L.indentLevel
-            end <- atEnd
-            bool (fail "unexpected indent") (pure ()) ((j > i1) || end)
-    values <- some (try (L.indentGuard scn EQ i1) >> parseChunk sc')
+    values <- some (try (L.indentGuard scn EQ i1) >> parseChunk (mkSc i1))
     pure (hdr, values)
 
 -- | Parser valid name.
@@ -284,12 +287,7 @@ pRepetitive = do
         , pRepRegular
         ]
     i <- lookAhead (scn >> L.indentLevel)
-    let sc' = do
-            scn
-            j <- L.indentLevel
-            end <- atEnd
-            bool (fail "unexpected indent") (pure ()) ((j > i) || end)
-    scn >> (Repetitive rt <$> pVariation sc')
+    scn >> (Repetitive rt <$> pVariation (mkSc i))
   where
     pRepFx = do
         void $ MC.string "repetitive" >> sc >> MC.string "fx"
@@ -299,23 +297,33 @@ pRepetitive = do
 
 -- | Parse 'explicit' item.
 pExplicit :: Parser (Variation ())
-pExplicit = Explicit <$> go where
-    go = tryOne
-        [ Just <$> (MC.string "explicit" >> sc >> pt)
-        , MC.string "explicit" >> pure Nothing
+pExplicit = do
+    n <- MC.string "explicit" >> sc >> fmap ByteSize L.decimal
+    et <- sc >> tryOne
+        [ Just <$> (sc >> tryOne
+            [ MC.string "re" >> pure ReservedExpansion
+            , MC.string "sp" >> pure SpecialPurpose
+            , MC.string "var" >> (ExplicitVariation <$> pVar)
+            ])
+        , pure Nothing
         ]
-    pt = tryOne
-        [ MC.string "re" >> pure ReservedExpansion
-        , MC.string "sp" >> pure SpecialPurpose
-        ]
+    pure $ Explicit n et
+  where
+    pVar = do
+        i <- lookAhead (scn >> L.indentLevel)
+        scn
+        pVariation (mkSc i)
 
 -- | Parse 'compound' item.
 pCompound :: Parser (Variation ())
 pCompound = do
-    lst <- snd <$> parseList pHeader pListElement
-    pure $ Compound lst
+    (mn, lst) <- parseList pHeader pListElement
+    pure $ Compound mn lst
   where
-    pHeader = MC.string "compound" >> sc
+    pHeader = tryOne
+        [ MC.string "compound" >> sc >> fmap (Just . ByteSize) L.decimal
+        , MC.string "compound" >> pure Nothing
+        ]
     pListElement sc' = try pDash <|> (Just <$> pNonSpare sc')
     pDash = MC.char '-' >> pure Nothing
 
@@ -445,16 +453,6 @@ pBasic = Basic
     <*> (scn >> pItems)
     <*> (scn >> (pUap <* scn))
 
--- | Parse 'compound' item for expansion
-pCompoundExp :: Parser (Maybe ByteSize, [Maybe (NonSpare ())])
-pCompoundExp = parseList pHeader pListElement
-  where
-    pHeader = try pFx
-        <|> (MC.string "compound" >> sc >> fmap (Just . ByteSize) L.decimal)
-    pListElement sc' = try pDash <|> (Just <$> pNonSpare sc')
-    pDash = MC.char '-' >> pure Nothing
-    pFx = MC.string "compound fx" >> pure Nothing
-
 -- | Parse expansion
 pExpansion :: Parser Expansion
 pExpansion = do
@@ -462,9 +460,12 @@ pExpansion = do
     title <- scn >> (Title . T.pack <$> stringLiteral)
     edition <- scn >> pEdition
     date <- scn >> pDate
-    (fspecSize, items) <- scn >> pCompoundExp
+    preamble <- optional (try (scn >> pPreamble))
+    i <- lookAhead (scn >> L.indentLevel)
     scn
-    pure $ Expansion cat title edition date fspecSize items
+    var <- pVariation (mkSc i)
+    scn
+    pure $ Expansion cat title edition date preamble var
 
 -- | Parse asterix.
 pAsterix :: Parser Asterix
@@ -552,15 +553,20 @@ instance MkBlock (Variation ()) where
                 RepetitiveFx                   -> fmt "repetitive fx"
             indent $ mkBlock variation
 
-        Explicit mt -> do
+        Explicit (ByteSize n) mt -> do
             case mt of
-                Nothing -> "explicit"
+                Nothing -> fmt ("explicit " % int) n
                 Just val -> case val of
-                    ReservedExpansion -> "explicit re"
-                    SpecialPurpose    -> "explicit sp"
+                    ReservedExpansion -> fmt ("explicit " % int % " re") n
+                    SpecialPurpose    -> fmt ("explicit " % int % " sp") n
+                    ExplicitVariation variation -> do
+                        fmt ("explicit " % int % " var") n
+                        indent $ mkBlock variation
 
-        Compound lst -> do
-            "compound"
+        Compound mn lst -> do
+            case mn of
+                Nothing           -> "compound"
+                Just (ByteSize n) -> fmt ("compound " % int) n
             indent $ forM_ lst $ \case
                 Nothing -> "-"
                 Just item -> mkBlock item
@@ -638,17 +644,18 @@ instance MkBlock Basic where
         (Date year month day) = basDate basic
 
 instance MkBlock Expansion where
-    mkBlock (Expansion (CatNum cat) (Title title) edition date mn items) = do
+    mkBlock (Expansion (CatNum cat) (Title title) edition date prea var) = do
         fmt ("ref " % left 3 '0' % " \"" % stext % "\"") cat title
         fmt ("edition " % int % "." % int) ed1 ed2
         fmt ("date " % int % "-" % left 2 '0' % "-" % left 2 '0') year month day
+        case prea of
+            Nothing -> mempty
+            Just preamble -> do
+                line "preamble"
+                indent $ forM_ (T.lines preamble) $ \i -> do
+                    fmt stext i
         ""
-        case mn of
-            Nothing                    -> "compound fx"
-            Just (ByteSize fspecBytes) -> fmt ("compound " % int) fspecBytes
-        indent $ forM_ items $ \case
-            Nothing -> "-"
-            Just item -> mkBlock item
+        mkBlock var
       where
         Edition ed1 ed2 = edition
         Date year month day = date

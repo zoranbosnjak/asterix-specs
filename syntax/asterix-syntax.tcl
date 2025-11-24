@@ -4,7 +4,10 @@ set spec {
         {line /asterix 3-DIGIT-NUMBER {''} {TITLE} {''}}
         {line /edition INT.INT}
         {line /date YYYY-MM-DD}
-        {line /preamble TEXT}
+        {or
+            {line /preamble TEXT}
+            {}
+        }
         {line /items {loop {line (newline) (indent) item-def (unindent)} {}}}
         uap-def
 }
