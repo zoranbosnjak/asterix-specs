@@ -396,10 +396,10 @@ items
                 element 2
                     table
                         3: Reserved
-                        2: TOMRp whole seconds = (I021/075) Whole seconds - 1
-                        1: TOMRp whole seconds = (I021/075) Whole seconds + 1
-                        0: TOMRp whole seconds = (I021/075) Whole seconds
-            TOMRP "Fractional Part of the Time of Message Reception for Position in the Ground Station"
+                        2: TOMRv whole seconds = (I021/075) Whole seconds - 1
+                        1: TOMRv whole seconds = (I021/075) Whole seconds + 1
+                        0: TOMRv whole seconds = (I021/075) Whole seconds
+            TOMRV "Fractional Part of the Time of Message Reception for Velocity in the Ground Station"
                 element 30
                     unsigned quantity 1/2^30 "s"
 
@@ -448,7 +448,7 @@ items
             NICBARO "Navigation Integrity Category for Barometric Altitude"
                 element 1
                     raw
-            SIL "Surveillance (version 1) or Source (version 2) Integrity Level"
+            SIL "Surveillance (Version 1) or Source (Version 2 or Higher) Integrity Level"
                 element 2
                     raw
             NACP "Navigation Accuracy Category for Position"
@@ -461,7 +461,7 @@ items
                     table
                         0: Measured per flight-hour
                         1: Measured per sample
-            SDA "Horizontal Position System Design Assurance Level (as Defined in Version 2)"
+            SDA "Horizontal Position System Design Assurance Level (as Defined in Version 2 or Higher)"
                 element 2
                     raw
             GVA "Geometric Altitude Accuracy"
@@ -691,7 +691,7 @@ items
                                 1: Trajectory Intent Data is not valid
                     spare 5
                     -
-            TID "Trajectory Intent Data"
+            TI "Trajectory Intent Data"
                 repetitive 1
                     group
                         TCA ""
@@ -1209,7 +1209,7 @@ items
                 2. Resolution provided by the technology “1090 MHz Extended Squitter”
                    is 1 degree.
 
-    250 "Mode S MB Data"
+    250 "BDS Register Data"
         definition
             Mode S Comm B data as extracted from the aircraft transponder.
         repetitive 1
@@ -1227,10 +1227,10 @@ items
             associated with the transponder transmitting the RA message and threat
             identity data.
         group
-            TYP "Message Type (= 28 for 1090 ES, Version 2)"
+            TYP "Message Type (= 28 for 1090 ES, Version 2 or Higher)"
                 element 5
                     raw
-            STYP "Message Sub-type (= 2 for 1090 ES, Version 2)"
+            STYP "Message Sub-type (= 2 for 1090 ES, Version 2 or Higher)"
                 element 3
                     raw
             ARA "Active Resolution Advisories"
@@ -1339,7 +1339,7 @@ items
                     Age of the Quality Indicators, item I021/090
                 element 8
                     unsigned quantity 1/10 "s" <= 51/2
-            TI1 "Trajectory Intent Age"
+            TI "Trajectory Intent Age"
                 description
                     Age of the Trajectory Intent information, item I021/110
                 element 8
@@ -1404,7 +1404,7 @@ items
                     Age of the Track Angle Rate, item I021/165
                 element 8
                     unsigned quantity 1/10 "s" <= 51/2
-            TI2 "Target Identification Age"
+            TID "Target Identification Age"
                 description
                     Age of the Target Identification, item I021/170
                 element 8
