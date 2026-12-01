@@ -68,7 +68,7 @@ items
         definition
             Absolute time stamping expressed as Co-ordinated Universal Time (UTC) time.
         element 24
-            unsigned quantity 1/2^7 "s"
+            unsigned quantity 1/2^7 "s" >= 0 < 86400
         remark
             Notes:
                 1. The time of day value is reset to zero each day at midnight.
@@ -309,7 +309,7 @@ items
         group
             RHO ""
                 element 16
-                    unsigned quantity 1/2^8 "NM" < 256
+                    unsigned quantity 1/2^8 "NM" <= 256
             THETA ""
                 element 16
                     unsigned quantity 360/2^16 "°"
@@ -353,7 +353,7 @@ items
             spare 1
             PR "Mode S Packet Internal Priority"
                 element 5
-                    unsigned integer
+                    unsigned integer >= 0 <= 31
             PT "Packet Type"
                 element 2
                     table
@@ -390,10 +390,10 @@ items
         group
             PRIORITY "Priority"
                 element 4
-                    unsigned integer
+                    unsigned integer >= 0 <= 15
             POWER "Power"
                 element 4
-                    unsigned integer
+                    unsigned integer >= 0 <= 15
             DURATION "Duration"
                 element 8
                     unsigned quantity 1 "s"
@@ -464,7 +464,7 @@ items
         group
             PRIORITY "GICB Priority"
                 element 5
-                    unsigned integer
+                    unsigned integer >= 0 <= 31
             spare 3
             PC "Periodicity Constraint"
                 element 1
@@ -558,7 +558,7 @@ items
         definition
             Tracker calculated Ground Speed of an aircraft.
         element 16
-            unsigned quantity 1/2^14 "NM/s"
+            unsigned quantity 1/2^14 "NM/s" <= 2
 
     035 "Aircraft Heading"
         definition

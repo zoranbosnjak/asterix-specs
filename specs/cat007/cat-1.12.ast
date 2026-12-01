@@ -1001,10 +1001,10 @@ items
                     signed quantity 1 "dBm"
             RPD "Subfield #6: Difference in Range Between PSR and SSR Plot"
                 element 8
-                    signed quantity 1/2^8 "NM"
+                    signed quantity 1/2^8 "NM" >= -128/2^8 <= 128/2^8
             APD "Subfield #7: Difference in Azimuth Between PSR and SSR Plot"
                 element 8
-                    signed quantity 360/2^14 "°"
+                    signed quantity 360/2^14 "°" >= -360/2^7 <= 360/2^7
         remark
             Notes:
 
@@ -1025,7 +1025,7 @@ items
         definition
             Absolute time stamping expressed as Co-ordinated Universal Time (UTC).
         element 24
-            unsigned quantity 1/2^7 "s" < 86400
+            unsigned quantity 1/2^7 "s" >= 0 <= 86400
         remark
             Notes:
 
@@ -1106,7 +1106,7 @@ items
         group
             GSP "Calculated Groundspeed"
                 element 16
-                    unsigned quantity 1/2^14 "NM/s"
+                    unsigned quantity 1/2^14 "NM/s" <= 2
             HDG "Calculated Heading"
                 element 16
                     unsigned quantity 360/2^16 "°"
@@ -1122,16 +1122,16 @@ items
         group
             SIGX "Standard Deviation on the Horizontal Axis of the Local Grid System"
                 element 8
-                    unsigned quantity 1/2^7 "NM"
+                    unsigned quantity 1/2^7 "NM" >= 0 < 2
             SIGY "Standard Deviation on the Vertical Axis of the Local Grid System"
                 element 8
-                    unsigned quantity 1/2^7 "NM"
+                    unsigned quantity 1/2^7 "NM" >= 0 < 2
             SIGV "Standard Deviation on the Groundspeed Within the Local Grid System"
                 element 8
-                    unsigned quantity 1/2^14 "NM/s"
+                    unsigned quantity 1/2^14 "NM/s" >= 0 < 256/2^14
             SIGH "Standard Deviation on the Heading Within the Local Grid System"
                 element 8
-                    unsigned quantity 360/2^12 "°"
+                    unsigned quantity 360/2^12 "°" >= 0 < 360/2^4
         remark
             Notes:
 
@@ -1444,10 +1444,10 @@ items
         group
             RS "Rho-Start"
                 element 16
-                    unsigned quantity 1/2^8 "NM" < 256
+                    unsigned quantity 1/2^8 "NM" <= 256
             RE "Rho-End"
                 element 16
-                    unsigned quantity 1/2^8 "NM" < 256
+                    unsigned quantity 1/2^8 "NM" <= 256
             TS "Theta-Start"
                 element 16
                     unsigned quantity 360/2^16 "°"
