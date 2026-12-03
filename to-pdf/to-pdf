@@ -8,13 +8,13 @@ fi
 inp=$1
 pdf=$2
 
-preamble=$(dirname $0)/../preamble.tex
-
 SOURCE_DATE_EPOCH=0 pandoc "$inp" \
-    --include-in-header $preamble \
-    -V linkcolor:blue \
-    -V geometry:a4paper \
-    -V geometry:margin=2cm \
-    --pdf-engine=xelatex \
+    --pdf-engine=typst \
+    -V papersize=a4 \
+    -V mainfont="DejaVu Serif" \
+    -V monofont="JetBrains Mono" \
+    -V fontsize=11pt \
+    -V margin-top=2cm -V margin-bottom=2cm \
+    -V margin-left=2.5cm -V margin-right=2.5cm \
     -o "$pdf"
 
