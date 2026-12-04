@@ -36,4 +36,5 @@ pandoc --metadata title="asterix specification" \
     --css=../style/default.css --css=../style/syntax.css
 to-pdf $dst/definition.pandoc.native $dst/definition.pdf
 
-echo "done... result is in $dst" directory
+echo "done... result is in '$dst' directory"
+
