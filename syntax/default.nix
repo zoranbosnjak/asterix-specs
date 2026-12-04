@@ -4,10 +4,14 @@
 }:
 
 let
+
   deps = with packages; [
     tk
     ghostscript
   ];
+
+  exports = ''
+  '';
 
   drv = packages.stdenv.mkDerivation rec {
     pname = "asterix-specs-syntax";
@@ -16,7 +20,7 @@ let
     propagatedBuildInputs = deps;
     buildPhase = ''
     '';
-    installPhase = ''
+    installPhase = exports + ''
       mkdir -p $out
 
       ix=$out/index.html
@@ -48,7 +52,7 @@ let
   env = packages.stdenv.mkDerivation rec {
     name = "asterix-syntax-envorinment";
     buildInputs = deps;
-    shellHook = ''
+    shellHook = exports + ''
     '';
   };
 
