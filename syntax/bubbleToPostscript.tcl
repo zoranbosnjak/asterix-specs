@@ -8,7 +8,7 @@
 
 set tagcnt 0                      ;# tag counter
 set font1 {Helvetica 16 bold}     ;# default token font
-set font2 {GillSans 14 bold}      ;# default variable font
+set font2 {Helvetica 14 bold}     ;# default variable font
 set RADIUS 9                      ;# default turn radius
 set HSEP 17                       ;# horizontal separation
 set VSEP 9                        ;# vertical separation
