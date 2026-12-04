@@ -87,7 +87,7 @@ aspecs validate --input-ast {file_name}
 aspecs prettify {file_name} --ast
 
 # build selected file
-./build_spec.sh {file_name}
+./build-spec.sh {file_name}
 
 # check the result with some web browser
 netsurf output/
@@ -96,11 +96,10 @@ netsurf output/
 git clean -xdf output/
 
 # validate all '.ast' files
-for i in $(find . -type f | grep "\.ast$")
-do
-    aspecs validate --input-ast $i
-    if [ $? -ne 0 ]; then echo $i; break; fi
-done
+./validate-all.sh
+
+# prettify all '.ast' files
+./prettify-all.sh
 ```
 
 ## Complete project requild procedure
