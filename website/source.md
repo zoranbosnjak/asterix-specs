@@ -28,17 +28,17 @@ definitions are:
 
 # Project structure
 
-- [specs/](https://github.com/zoranbosnjak/asterix-specs/tree/master/specs):
+- [specs/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/specs):
   Source files of [asterix definitions](/specs.html).
 
-- [aspecs/](https://github.com/zoranbosnjak/asterix-specs/tree/master/aspecs):
+- [aspecs/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/aspecs):
   Implementation of [specs related tool](/aspecs.html).
 
-- [to-pdf/](https://github.com/zoranbosnjak/asterix-specs/tree/master/to-pdf):
+- [to-pdf/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/to-pdf):
   PDF documentation generator, a simple wrapper
   around [pandoc](https://pandoc.org/) tool.
 
-- [website/](https://github.com/zoranbosnjak/asterix-specs/tree/master/website):
+- [website/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/website):
   Implementation of this web site.
 
 # Development

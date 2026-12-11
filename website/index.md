@@ -280,7 +280,7 @@ indirectly) and the source code is available, your are welcome to
   and application for reading and parsing asterix data. It includes custom *xml*
   configuration files for asterix category definitions, similar but not the
   same as the `asterix-data` project mentioned above.
-  [This directory](https://github.com/CroatiaControlLtd/asterix/tree/master/asterix-specs-converter)
+  [This directory](https://github.com/CroatiaControlLtd/asterix/tree/HEAD/asterix-specs-converter)
   contains an automatically generated version of the *xml* configuration files,
   together with the conversion script.
 
@@ -288,7 +288,7 @@ indirectly) and the source code is available, your are welcome to
   network protocol analyzer, also capable of decoding asterix data format.
   Asterix related `C/C++` structures and decoding functions are
   automatically generated from *json* `asterix-specs` definitions. See
-  [asterix parser generator](https://gitlab.com/wireshark/wireshark/-/tree/master/tools/asterix)
+  [asterix parser generator](https://gitlab.com/wireshark/wireshark/-/tree/HEAD/tools/asterix)
   (part of wireshark source code) for details.
 
 * [asterix-libs](https://github.com/zoranbosnjak/asterix-libs#readme)
