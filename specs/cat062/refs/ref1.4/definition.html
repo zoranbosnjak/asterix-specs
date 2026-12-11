@@ -1,0 +1,3097 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>asterix specification</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body {
+    color: #2B332E;
+    background: #FFFFFF;
+    font-size: 16px;
+    font-size: 1.0rem;
+    max-width: 960px;
+    padding: 0px 80px 25px;
+    font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'DejaVu Sans', sans-serif;
+}
+
+div#logo {
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    padding: 0px 0px 10px;
+}
+
+header {
+    border-bottom: 0.2rem solid #000;
+    padding: 0px 0px 25px;
+}
+
+nav {
+    font-family: monospace;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+a:link {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+A:visited {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #CC3333;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+footer {
+    text-align: right;
+    margin-top: 3rem;
+    padding: 1.2rem 0;
+    border-top: 0.2rem solid #000;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+code {
+    background-color: rgb(250, 250, 250);
+    border: 1px solid rgb(200, 200, 200);
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+pre code {
+    display: block;
+    padding: 8px;
+    margin-bottom: 2em;
+}
+
+img {
+  max-width: 800px;
+  display: block;
+}
+
+</style>
+  <style type="text/css">a.sourceLine { display: inline-block; line-height: 1.25; }
+a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
+a.sourceLine:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+a.sourceLine { text-indent: -1em; padding-left: 1em; }
+}
+pre.numberSource a.sourceLine
+  { position: relative; left: -4em; }
+pre.numberSource a.sourceLine::before
+  { content: attr(title);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; pointer-events: all; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  }
+@media screen {
+a.sourceLine::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">asterix specification</h1>
+</header>
+<h1>Asterix expansion 062 - Coding rules for Reserved Expansion
+Field</h1>
+<p><strong>category</strong>: 062</p>
+<p><strong>edition</strong>: 1.4</p>
+<p><strong>date</strong>: 2025-06-05</p>
+<h2>Preamble</h2>
+<p><em>None</em></p>
+<h2>Variation</h2>
+<p>Compound 1</p>
+<blockquote>
+<p><strong>CST - Contributing Sensors With Local
+Tracknumbers</strong></p>
+<blockquote>
+<p>definition: List of Sensors contributing to the system track and
+providing a
+local track-number
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>CST/SAC - System Area Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>CST/SIC - System Identification Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p>Spare bits: 4</p>
+<p><strong>CST/TYP</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No detection
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Single PSR detection
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Single SSR detection
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+SSR+PSR detection
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Single Mode S All-Call
+</dd>
+<dt><code>5</code>:</dt>
+<dd>
+Single Mode S Roll-Call
+</dd>
+<dt><code>6</code>:</dt>
+<dd>
+Mode S All-Call + PSR
+</dd>
+<dt><code>7</code>:</dt>
+<dd>
+Mode S Roll-Call + PSR
+</dd>
+<dt><code>8</code>:</dt>
+<dd>
+ADS-B
+</dd>
+<dt><code>9</code>:</dt>
+<dd>
+WAM
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>CST/LTN - Local Track Number</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>CSN - Contributing Sensors No Local Tracknumbers</strong></p>
+<blockquote>
+<p>definition: List of Sensors contributing to the system track and not
+providing
+a local track-number
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>CSN/SAC - System Area Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>CSN/SIC - System Identification Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p>Spare bits: 4</p>
+<p><strong>CSN/TYP</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No detection
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Single PSR detection
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Single SSR detection
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+SSR+PSR detection
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Single Mode S All-Call
+</dd>
+<dt><code>5</code>:</dt>
+<dd>
+Single Mode S Roll-Call
+</dd>
+<dt><code>6</code>:</dt>
+<dd>
+Mode S All-Call + PSR
+</dd>
+<dt><code>7</code>:</dt>
+<dd>
+Mode S Roll-Call + PSR
+</dd>
+<dt><code>8</code>:</dt>
+<dd>
+ADS-B
+</dd>
+<dt><code>9</code>:</dt>
+<dd>
+WAM
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>TVS - Calculated Track Velocity Relative to System Reference
+Point</strong></p>
+<blockquote>
+<p>definition: Calculated track velocity expressed in Cartesian
+co-ordinates
+relative to the system reference point, in two’s complement form.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>TVS/VX</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8192.0</mn></mrow><annotation encoding="application/x-tex">-8192.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8191.75</mn><annotation encoding="application/x-tex">8191.75</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>TVS/VY</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8192.0</mn></mrow><annotation encoding="application/x-tex">-8192.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8191.75</mn><annotation encoding="application/x-tex">8191.75</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<dl>
+<dt>Note:</dt>
+<dd>
+<ul>
+<li>The y-axis points to the Geographical North at the system reference
+point as available in the Reserved Expansion Field of category 065.</li>
+</ul>
+</dd>
+</dl>
+</blockquote>
+<p><strong>STS - Supplementary Track Status</strong></p>
+<blockquote>
+<p>definition: Track status information to be transmitted in addition to
+the
+information available in data item I062/080 (Track Status).
+</p>
+<p>Extended</p>
+<blockquote>
+<p><strong>STS/FDR - Flight Data Retained</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Flight plan data from active FDPS
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Flight plan data retained from no longer active FDPS
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/LNAV - Lateral Navigation Mode</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/LNAV/EP - LNAV Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+LNAV not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+LNAV populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/LNAV/VAL - LNAV Mode</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+LNAV Mode Engaged
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+LNAV Mode not Engaged
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/ATP - 24-Bit Address Type</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/ATP/EP - ATP Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+ATP not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+ATP populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/ATP/VAL - ATP Mode</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 3</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+24-Bit ICAO address
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+24-Bit Non-ICAO address
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Surface vehicle address
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Anonymous address
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Fixed ADS-B Beacon
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><em>(FX) - extension bit</em></p>
+<p><strong>STS/DAD - Service Wide Duplicate Address</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/DAD/EP - DAD Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+DAD not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+DAD populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/DAD/VAL - DAD Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Duplicate address not present
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Duplicate address present
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/DUP - Duplicate Address Condition</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/DUP/EP - DUP Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+DUP not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+DUP populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/DUP/VAL - DUP Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Duplicate Address Condition - Resolved
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Duplicate Address Condition - Partly Resolved
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Duplicate Address Condition - Not Resolved
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/CSX - Extended Coasting Status</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/CSX/EP - CSX Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+CSX not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+CSX populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/CSX/VAL - CSX Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No extended coasting
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Extended coasting
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><em>(FX) - extension bit</em></p>
+<p><strong>STS/TLI - Transition Level Indication</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/TLI/EP - TLI Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+TLI not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+TLI populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/TLI/VAL - TLI Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+At or above transition level
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Below transition level
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/TAI - Transition Altitude Indication</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STS/TAI/EP - TAI Element Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+TAI not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+TAI populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STS/TAI/VAL - TAI Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Above transition altitude
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+At or below transition altitude
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 3</p>
+<p><em>(FX) - extension bit</em></p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The information of the Lateral Navigation Mode LNAV complements the
+already existing Navigation Modes in Data Item I062/380/SF#7.</li>
+<li>I062/REF/STS/DAD indicates a service wide duplicate address status
+detected by the SDPS. This means that the SDPS provides CAT062 reports
+with different track ID with the same 24-bit address for the type of
+address as defined in I062/REF/STS/ATP.</li>
+<li>I062/REF/STS/DUP indicates the duplicate address condition as
+provided by a sensor. The meaning of DUP#VAL is implementation dependent
+and needs to be described in the sensor ICD.</li>
+<li>I062/REF/STS/CSX indicates if the track is in the extended coasting
+phase or not. Extended Coasting is a coast phase with special properties
+following the normal coast phase. During the extended coasting
+I062/080/CST shall be set to one. Extended Coasting is implementation
+dependent and shall be described in the ICD.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>V3 - ADS-B Version 3 Data</strong></p>
+<blockquote>
+<p>definition: Information transmitted by aircraft equipped with an
+ADS-B Version 3 System
+(See Note 1) as defined in EUROCAE/RTCA documents ED-102B/DO-260C [ref.
+5/6].
+The ASTERIX implementation of this data has been defined in the Category
+021
+Specification Edition 2.6 (or later) and the Category 021 Reserved
+Expansion
+Field Edition 1.5 (or later).
+</p>
+<p>Compound</p>
+<blockquote>
+<p><strong>V3/PS3 - Priority Status for Version 3 ADS-B
+Systems</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/PS3/EP - Priority Status for Version 3 ADS-B Systems
+Populated</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+PS3 Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+PS3 Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/PS3/VAL - Priority Status for Version 3 ADS-B
+Systems</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 3</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No emergency / not reported
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+General emergency
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+UAS/RPAS - Lost link
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Minimum fuel
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+No communications
+</dd>
+<dt><code>5</code>:</dt>
+<dd>
+Unlawful interference
+</dd>
+<dt><code>6</code>:</dt>
+<dd>
+Aircraft in Distress Automatic Activation
+</dd>
+<dt><code>7</code>:</dt>
+<dd>
+Aircraft in Distress Manual Activation
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 4</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li><p>The ADS-B Version Number is contained in Data Item
+I062/380/SF#11/VN.</p></li>
+<li><p>Since in this edition of the REF I062/REF/PS3 is the only Element
+in this Item, the Element Populated Bit strictly would not be be
+necessary. However, if in a future edition use is made of the Spare
+Bits, the Element Populated Bit becomes important.</p></li>
+<li><p>For ADS-B Version 3 systems as defined in ED-102B/DO-260C (Ref.
+[5], as defined in the core Specification of Category 062), the values
+have been re-defined. I062/REF/PS3 is to be used exclusively for Version
+3 ADS-B systems as defined in I062/380/SF#11/VN. For ADS-B systems with
+a version number below 3, the PS shall be encoded in Data Item
+I062/380/SF#11/STAT. However, since values have been re-defined in ADS-B
+Version 3, mapping is required to ensure that information is not lost in
+systems not yet capable to decode this Edition of Category 062. This
+mapping shall be done according to the following table: :</p>
+<pre><code>ADS-B Version 3 (PS3)           ADS-Version &lt; 3 (I062/380 - STAT)
+0 (No Emergency/not reported)   0 (No Emergency/not reported)
+1 (General emergency)           1 (General emergency)
+2 (UAS/RPAS Lost Link)          4 (No communication)
+3 (MInimum fuel)                3 (Minimum fuel)
+4 (No communication)            4 (No communication)
+5 (Unlawful interference)       5 (Unlawful interference)
+6 (Aircraft in distress -       1 (General emergency)
+  automatic activation)
+7 (Aircraft in distress -       1 (General emergency)
+  manual activation)</code></pre></li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS - Aircraft Status</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/RCE - Reduced Capability Equipment</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/RCE/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/RCE/VAL - Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Not RCE
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+TABS
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Other RCE
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/RRL - Reply Rate Limiting</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/RRL/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/RRL/VAL - Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Reply Rate Limiting is not active
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Reply Rate Limiting is active
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TPW - Transmit Power</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/TPW/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TPW/VAL - Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Unavailable, Unknown, or less than 70 W
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+70 W
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+125 W
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+200 W
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TSI - Transponder Side Indication</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/TSI/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TSI/VAL - Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Unknown
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Transponder #1 (left/pilot side or single)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Transponder #2 (right/co-pilot side)
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Transponder #3 (auxiliary or Back-up)
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TAO - Transponder Antenna Offset</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>V3/AS/TAO/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TAO/RE - Range Exceeded</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Value in defined range
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Value exceeds defined range
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>V3/AS/TAO/VAL - Value</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 6</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 5</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>TABS is the “Traffic Awareness Beacon System” as defined by
+ETSO-C199 / TSO-C199.</li>
+<li>PW contains the nearest minimum transmit power (in Watts) at the
+antenna port. The nearest minimum setting in this field would be rounded
+down from the actual design value. For example, if the avionics is
+designed to transmit at 100W out of the antenna port, the encoded value
+in this field would be for 70W (decimal 1).</li>
+<li>Bit-12 shall be set to 1 when the aircraft transmits the maximum
+encodable value (i.e. 31 representing a TAO greater than 58m). In this
+case TAO#VAL shall be set to the maximum encodable TAO (i.e. 58m).</li>
+<li>The TAO is measured along the longitudinal axis of the aircraft from
+the forward end.</li>
+</ul>
+</blockquote>
+<dl>
+<dt>UAS &quot;UAS/RPAS Status&quot;</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>MUO &quot;Manned / Unmanned Operation&quot;</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>EP &quot;Element Populated Bit&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Element not populated 1: Element populated</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>VAL &quot;Value&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table:</dt>
+<dd>
+<p>0: Manned Operation 1: Unmanned Operation</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>DAA &quot;Detect and Avoid Capabilities&quot;</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>EP &quot;Element Populated Bit&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Element not populated 1: Element populated</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>VAL &quot;Value&quot;</dt>
+<dd>
+<dl>
+<dt>element 2</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: No RWC Capability 1: RWC/RA/OCM Capability 2: RWC/OCM Capability
+3: Invalid ASTERIX Value</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>RWC &quot;Remain Well Clear&quot;</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>EP &quot;Element Populated Bit&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Element not populated 1: Element populated</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>VAL &quot;Value&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: RWC Corrective Alert not active 1: RWC Corrective Alert active</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>spare 1</p>
+</dd>
+</dl>
+</dd>
+<dt>CASS &quot;Collision Avoidance System Status&quot;</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>SVH &quot;Sense Vertical &amp; Horizontal</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>EP &quot;Element Populated Bit&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Element not populated 1: Element populated</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>VAL &quot;Value&quot;</dt>
+<dd>
+<dl>
+<dt>element 2</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Vertical Only 1: Horizontal Only 2: Blended 3: Vertical Only or
+Horizontal Only per intruder</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>CATC &quot;CAS Type &amp; Capability</dt>
+<dd>
+<dl>
+<dt>group</dt>
+<dd>
+<dl>
+<dt>EP &quot;Element Populated Bit&quot;</dt>
+<dd>
+<dl>
+<dt>element 1</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Element not populated 1: Element populated</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>VAL &quot;Value&quot;</dt>
+<dd>
+<dl>
+<dt>element 3</dt>
+<dd>
+<dl>
+<dt>table</dt>
+<dd>
+<p>0: Active CAS (TCAS II) or no CAS 1: Active CAS (not TCAS II) 2:
+Active CAS (not TCAS II) with OCM transmit capability 3: Active CAS of
+Junior Status 4: Passive CAS with 1030 TCAS Resolution Message receive
+capability 5: Passive CAS with only OCM receive capability 6: Reserved
+for future use 7: Reserved for future use</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>spare 1</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</blockquote>
+<p><strong>MOI - Miscellaneous Operational Items</strong></p>
+<blockquote>
+<p>definition: Miscellaneous items intended for operational purposes.
+</p>
+<p>Explicit 1 (Variation)</p>
+<p>Compound</p>
+<blockquote>
+<p><strong>MOI/ATAD - Age of Target Address</strong></p>
+<blockquote>
+<p>description: Age of Target Address (I062/380/SI#1) or Expired Target
+Address
+(I062/REF/MTI/EXADDR).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ATID - Age of Target Identification</strong></p>
+<blockquote>
+<p>description: Age of Target Identification (I062/380/SI#2) or Expired
+Target
+Identification (I062/REF/MTI/EXTID).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ADTNH - Age of Downlinked True North Heading</strong></p>
+<blockquote>
+<p>description: Age of Downlinked True North Heading
+(I062/REF/MOI/SI#14).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ADMNH - Age of Downlinked Magnetic North
+Heading</strong></p>
+<blockquote>
+<p>description: Age of Downlinked Magnetic North Heading
+(I062/REF/MOI/SI#15).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ADTNT - Age of Downlinked True North Track
+Angle</strong></p>
+<blockquote>
+<p>description: Age of Downlinked True North Track Angle
+(I062/REF/MOI/SI#16).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ADMNT - Age of Downlinked Magnetic North Track
+Angle</strong></p>
+<blockquote>
+<p>description: Age of Downlinked Magnetic North Track Angle
+(I062/REF/MOI/SI#17).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ASEPMIN - Age of the System Calculated Separation
+Minimum</strong></p>
+<blockquote>
+<p>description: Age of System Calculated Separation Minimum
+(I062/REF/MOI/SI#24).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/AM5I - Age of Mode 5 Interrogation</strong></p>
+<blockquote>
+<p>description: Age of Mode 5 Interrogation.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/AM5L2S - Age of Mode 5 Level 2 Squitter</strong></p>
+<blockquote>
+<p>description: Age of Mode 5 Level 2 Squitter.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ABDS - BDS Register Data Age</strong></p>
+<blockquote>
+<p>description: Age of indicated BDS Register Data.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/ABDS/BDS1 - Comm B Data Buffer Store 1
+Address</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ABDS/BDS2 - Comm B Data Buffer Store 2
+Address</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ABDS/ABDS - Age of BDS Register Data</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<dl>
+<dt>Note:</dt>
+<dd>
+<ul>
+<li>This subitem is a generalized version of I062/295/SI#28, which
+enables the provision of the ages of multiple BDS registers. It shall
+only be used if I062/380/SI#25 contains data from more than one BDS
+Register. For reasons of backwards compatibility, in this case
+I062/295/SI#28 shall be populated with the age of the latest received
+BDS Register.</li>
+</ul>
+</dd>
+</dl>
+</blockquote>
+<p><strong>MOI/MPID - Movement Plan ID</strong></p>
+<blockquote>
+<p>description: Alphanumeric ID for Movement Plan Identification.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Ascii string (8-bits per char)</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The term Movement Plan is a generalization of the term Flight Plan,
+which includes e.g. tow movements and certain vehicle movements.</li>
+<li>The Movement Plan Alphanumeric ID is implementation dependent and
+shall be described in the system ICD.</li>
+<li>The Movement Plan Alphanumeric ID consists of letters, numbers and
+other symbols as available in ASCII.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/LS - Leading Source</strong></p>
+<blockquote>
+<p>description: Identification of the current Leading Source triggering
+the track output
+generation in case of a source driven update mode. Leading source may be
+a sensor or a tracker.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/LS/LSSAC - System Area Code of the Leading
+Source</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/LS/LSSIC - System Identification Code of the Leading
+Source</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/LS/LSSID - Service Identification of the Leading
+Source</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/LS/LSSID/EP - LSSID Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/LS/LSSID/VAL - Value of LSSID</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 7</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>LSSAC and LSSIC shall be populated with the SAC and SIC of that
+leading source e.g. sensor or tracker.</li>
+<li>The up-to-date list of SACs is published on the EUROCONTROL Web Site
+(<a href="http://www.eurocontrol.int">http://www.eurocontrol.int</a>).</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/LSQI - Leading Source Quality Indication</strong></p>
+<blockquote>
+<p>description: Quality indication of the current Leading Source
+triggering the track
+output generation for a source driven update mode given by a scan time
+scaled position accuracy (σₓ × σᵧ).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 32</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+m²s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.0</mn><annotation encoding="application/x-tex">1.0</annotation></semantics></math>
+m²s</p>
+<p>unit: &quot;m²s&quot;</p>
+</blockquote>
+<dl>
+<dt>Note:</dt>
+<dd>
+<ul>
+<li>For track-to-track fusion with the input track determined to be
+leading source, the leading source quality indication dedicated to the
+input track is given by the leading source quality indication of the
+leading source of the input track.</li>
+</ul>
+</dd>
+</dl>
+</blockquote>
+<p><strong>MOI/DTNH - Downlinked True North Heading</strong></p>
+<blockquote>
+<p>description: True North Heading as downlinked by the aircraft.
+</p>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 3</p>
+<p><strong>MOI/DTNH/DTNH</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 13</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">360/2^13</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.39453125</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4.39453125e-2</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/DMNH - Downlinked Magnetic North Heading</strong></p>
+<blockquote>
+<p>description: Magnetic North Heading as downlinked by the aircraft.
+</p>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 3</p>
+<p><strong>MOI/DMNH/DMNH</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 13</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">360/2^13</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.39453125</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4.39453125e-2</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/DTNT - Downlinked True North Track Angle</strong></p>
+<blockquote>
+<p>description: True North Track Angle as downlinked by the aircraft.
+</p>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 3</p>
+<p><strong>MOI/DTNT/DTNT</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 13</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">360/2^13</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.39453125</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4.39453125e-2</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/DMNT - Downlinked Magnetic North Track Angle</strong></p>
+<blockquote>
+<p>description: Magnetic North Track Angle as downlinked by the
+aircraft.
+</p>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 3</p>
+<p><strong>MOI/DMNT/DMNT</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 13</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">360/2^13</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.39453125</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4.39453125e-2</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/TBP - Tracker Barometric Pressure</strong></p>
+<blockquote>
+<p>description: Barometric Pressure used by the tracker for this track.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">5/100</annotation></semantics></math>
+hPa ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.0</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">5.0e-2</annotation></semantics></math>
+hPa</p>
+<p>unit: &quot;hPa&quot;</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The tracker may use the barometric pressure e.g. to enhance the
+slant range correction.</li>
+<li>This is not the barometric pressure setting (BPS) reported by the
+aircraft.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/ALTQCMFL - Altitude from QNH Corrected Measured Flight
+Level</strong></p>
+<blockquote>
+<p>description: Altitude from QNH Corrected last valid and credible
+flight level used
+to update the track.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+ft ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25.0</mn><annotation encoding="application/x-tex">25.0</annotation></semantics></math>
+ft</p>
+<p>unit: &quot;ft&quot;</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>This is the QNH Corrected value of I062/136.</li>
+<li>The age of this item is provided by I062/295/SI#1, Measured Flight
+Level age.</li>
+<li>The rounding of the altitude from QNH corrected measured flight
+level is system dependent and shall be described in the ICD.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/CTBA - Calculated Track Barometric Altitude</strong></p>
+<blockquote>
+<p>description: Calculated Barometric Altitude of the track.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/CTBA/QNH</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No QNH correction applied
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+QNH correction applied
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/CTBA/CTBA</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 15</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+ft ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25.0</mn><annotation encoding="application/x-tex">25.0</annotation></semantics></math>
+ft</p>
+<p>unit: &quot;ft&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1500.0</mn></mrow><annotation encoding="application/x-tex">-1500.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15000.0</mn><annotation encoding="application/x-tex">15000.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>ICAO specifies a range between –10 FL and 1267 FL for Mode C.</li>
+<li>I062/135 enables the provision of either QNH corrected or
+non-QNH-corrected Calculated Track Barometric Altitude. If needed, the
+other variant can be provided in this item.</li>
+<li>If this item is provided, then I062/135 shall also be provided.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS - Input to SDPS with Service ID and Local Track
+Number</strong></p>
+<blockquote>
+<p>description: Input contributing to the system track and potentially
+providing a
+local track-number. Input source may be a sensor or a tracker.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/INPS/SAC - System Area Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/SIC - System Identification Code</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/SID - Service Identification</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/INPS/SID/EP - SID Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/SID/VAL - Value of SID</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/TIDN - Type of Identification Number</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 3</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Local track number
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Address Type &amp; Address Extension Number
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/IDN - Identification Number</strong></p>
+<blockquote>
+<p>Depending on: (<code>MOI/TIDN</code>)</p>
+<blockquote>
+<dl>
+<dt>(<code>0</code>):</dt>
+<dd>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 16</p>
+</blockquote>
+</dd>
+<dt>(<code>1</code>):</dt>
+<dd>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned integer</p>
+</blockquote>
+</dd>
+<dt>(<code>2</code>):</dt>
+<dd>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/INPS/IDN/EP - ATP Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/IDN/VAL - Address Type Values</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 3</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+24-Bit ICAO address
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+24-Bit Non-ICAO address
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Surface vehicle address
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Anonymous address
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Fixed ADS-B Beacon
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/IDN/AEN - Address Extension Number</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p>Spare bits: 8</p>
+</blockquote>
+</dd>
+</dl>
+<p>Default:</p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/AINP - Age of Input</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/INPS/AINP/EP - AINP Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not Populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element Populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/AINP/VAL - Value of AINP</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/SSS - SDPS Support Status of Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Sensor Measurement
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Tracked Data
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/INCS - Independent Non-Cooperative Support Status of
+Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No INCS Support
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Has INCS Support
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/SSR - SSR Support Status of Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No SSR Support
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Has SSR Support
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/MDS - Mode-S Radar Support Status of
+Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No Mode-S Radar Support
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Has Mode-S Radar Support
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/ADS - ADS-B Support Status of Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No ADS-B Support
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Has ADS-B Support
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/INPS/MLT - MLAT Support Status of Input</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+No MLAT Support
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Has MLAT Support
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 5</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The items I062/REF/CST and I062/REF/CSN are not suited for
+track-to-track fusion since a track can be supported by radar and MLAT
+and ADS-B. The supporting technology of these items allow only a
+statement whether an input is supported by radar or MLAT or ADS-B.</li>
+<li>This item is a generalized version of I062/REF/CST and
+I062/REF/CSN.</li>
+<li>I062/REF/MOI/INPS/SSS indicates whether the contributing source to a
+track is a sensor measurement or tracked data.</li>
+<li>I062/REF/MOI/INPS/INCS, Independent non-cooperative surveillance, is
+the generalization of primary surveillance radar (PSR) e.g. multi static
+primary surveillance radar (MSPSR).</li>
+<li>I062/REF/MOI/INPS/MDS includes Mode 5 interrogation.</li>
+<li>I062/REF/MOI/INPS/ADS subsumes all types of ADS-B link technologies
+including Mode 5 Level 2 Squitter.</li>
+<li>The values of the address type ATP (as part of I062/REF/MOI/INPS/IDN
+for TIDN = 2) are technology dependent. How to populate them shall be
+described in the ICD of the system generating the input reports to the
+SDPS.</li>
+<li>The address extension number AEN (as part of I062/REF/MOI/INPS/IDN
+for TIDN = 2) is a unique supplement to the 24-bit address of the same
+address type, which stays unchanged over the lifetime of a track.</li>
+<li>The Age of Input I062/REF/MOI/INPS/AINP is age from the time the
+source system determined the data.</li>
+<li>The up-to-date list of SACs is published on the EUROCONTROL Web Site
+(<a href="http://www.eurocontrol.int">http://www.eurocontrol.int</a>).</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/FPVHR - Fractional Part of Velocity (High
+Resolution)</strong></p>
+<blockquote>
+<p>description: Fractional Part of Cartesian Velocity in two’s
+complement.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MOI/FPVHR/DVX - FPVHR in X Direction</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1/2^10</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.765625</mn><mi>e</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">9.765625e-4</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MOI/FPVHR/DVY - FPVHR in Y Direction</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1/2^10</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.765625</mn><mi>e</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">9.765625e-4</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>For gate-to-gate tracking the velocity resolution of I062/185,
+Calculated Track Velocity (Cartesian), of 0.25 m/s is not sufficient for
+all applications addressing the ground segment especially for slow
+moving targets.</li>
+<li>If this item is used, I062/185 shall be provided.</li>
+<li>To derive the high resolution of the calculated track velocity, DVX
+and DVY have to be added to the corresponding velocity values of
+I062/185.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/SCT - SUC Correlation Text</strong></p>
+<blockquote>
+<p>description: Text to be displayed to the controller in case of a
+special use code (SUC).
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 56</p>
+<p>Ascii string (8-bits per char)</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The SUC correlation text is always left adjusted. It contains up to
+seven alphanumeric characters, the remaining character positions (if
+any) are padded with space characters.</li>
+<li>An SUC indication in CAT062 is provided by I062/080/SUC.</li>
+<li>The SUC correlation text can be mapped from I032/REF/SCT to
+I062/REF/MOI/SCT in the target report.</li>
+<li>An SSR code may be used as SUC globally or on a local basis.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/SCSM - System Calculated Separation Minimum</strong></p>
+<blockquote>
+<p>description: Separation Minimum applicable for this track determined
+within
+the surveillance data processing chain.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+NM ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+NM</p>
+<p>unit: &quot;NM&quot;</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The determination of the system calculated separation minimum is
+system dependent and shall be described in the ICD e.g. surveillance
+criteria might be in scope and weather conditions might be out of
+scope.</li>
+<li>Especially for an ADS-B supported target the separation may be
+applied per target depending on the downlinked quality indicators as
+well as potentially the accuracy of conducted validation.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MOI/TCAT - Target Category</strong></p>
+<blockquote>
+<p>description: Category of the target.
+</p>
+<p>Extended</p>
+<blockquote>
+<p><strong>MOI/TCAT/TYP</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Powered fixed/variable sweep wing
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Rotocraft
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Glider/sailplane
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Lighter-than-air
+</dd>
+<dt><code>5</code>:</dt>
+<dd>
+Ultralight/handglider/paraglider
+</dd>
+<dt><code>6</code>:</dt>
+<dd>
+Parachutist/skydiver
+</dd>
+<dt><code>7</code>:</dt>
+<dd>
+Surface vehicle
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/TCAT/WGT</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Light aircraft ≤ 7000 kg
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+7000 kg &lt; medium aircraft &lt; 136000 kg
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+136000 kg ≤ heavy aircraft
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MOI/TCAT/PLT</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+On-board piloted
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Remotely piloted
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Autonomous
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 5</p>
+<p><em>(FX) - extension bit</em></p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>While I062/380/SI#21 conveys information about the Emitter Category
+as provided by the aircraft, I062/REF/MOI/TCAT allows to transmit the
+target category as derived by different means.</li>
+<li>For targets identified as surface vehicle (TYP = 7), I062/300 allows
+providing an actual type of vehicle.</li>
+</ul>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MTI - Miscellaneous Technical Items</strong></p>
+<blockquote>
+<p>definition: Miscellaneous items for the addition of information to
+Category
+062 mainly intended for technical purposes.
+</p>
+<p>Explicit 1 (Variation)</p>
+<p>Compound</p>
+<blockquote>
+<p><strong>MTI/DATE - Date of Track Information</strong></p>
+<blockquote>
+<p>description: Current date of the track information in the form
+YYYYMMDD.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MTI/DATE/Y1</strong></p>
+<blockquote>
+<p>description: First digit of year
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/Y2</strong></p>
+<blockquote>
+<p>description: Second digit of year
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/Y3</strong></p>
+<blockquote>
+<p>description: Third digit of year
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/Y4</strong></p>
+<blockquote>
+<p>description: Fourth digit of year
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/M1</strong></p>
+<blockquote>
+<p>description: First digit of month
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/M2</strong></p>
+<blockquote>
+<p>description: Second digit of month
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/D1</strong></p>
+<blockquote>
+<p>description: First digit of day
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/DATE/D2</strong></p>
+<blockquote>
+<p>description: Second digit of day
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Unsigned integer</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MTI/TENTU - Time to Expected Next Track Update</strong></p>
+<blockquote>
+<p>description: Time to expected next track update relative to the track
+information provided in I062/070.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">1/2^7</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.8125</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">7.8125e-3</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IPMC - Inverse Point Scale Factor and Meridian
+Convergence</strong></p>
+<blockquote>
+<p>description: Inverse Point scale factor and meridian convergence of
+the
+stereographic projection for the target position.
+Four-octet fixed length Data Item.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MTI/IPMC/IPNTSCL</strong></p>
+<blockquote>
+<p>description: Inverse Point Scale Factor.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">1/2^15</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0517578125</mn><mi>e</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3.0517578125e-5</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IPMC/MERCVG</strong></p>
+<blockquote>
+<p>description: Meridian Convergence, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">180/2^15</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.4931640625</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5.4931640625e-3</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The Inverse Point Scale Factor is the quotient of the length of the
+unprojected vector and the length of a projected vector. The antipodal
+point is given by an inverse Point Scale factor of 0.</li>
+<li>The Meridian Convergence is the angle with respect to geographic
+North of a projected vector minus the angle with respect to geographic
+North of the unprojected vector mapped to the range [-180, 180].</li>
+<li>Point scale factor and meridian convergence is applied to compute
+the track velocity vector relative to system reference point
+(I062/REF/TVS) from the local Cartesian velocity vector(I062/185).</li>
+<li>They can also be used to convert the local Cartesian acceleration
+(I062/210) to the projected acceleration on the system plane.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IMP - IMM Model Probability</strong></p>
+<blockquote>
+<p>description: Interacting Multiple Model (IMM) model identification
+and probability.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MTI/IMP/MID</strong></p>
+<blockquote>
+<p>description: IMM model identification.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IMP/MPR</strong></p>
+<blockquote>
+<p>description: IMM model probability.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+% ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>
+%</p>
+<p>unit: &quot;%&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>A single motion model is not optimal to describe the behaviour of an
+aircraft, which moves usually for extended duration in a straight line
+followed by turn manoeuvres. The Interacting Multiple Model (IMM)
+estimator provides a framework to handle the interaction of different
+models in a calculation efficient manner.</li>
+<li>This is a generic item and not fully standardized since the specific
+IMM implementation remains system specific and the meaning of a specific
+model ID may be different.</li>
+<li>The main use case for this item is to support the performance
+evaluation of the SDPS and/or the tuning of the IMM.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST - IMM State</strong></p>
+<blockquote>
+<p>description: Interacting Multiple Model (IMM) model identification
+and state
+consisting of position in WG-84, velocity vector and acceleration
+vector.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>MTI/IST/MID</strong></p>
+<blockquote>
+<p>description: IMM model identification.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/LAT</strong></p>
+<blockquote>
+<p>description: Latitude in WGS-84, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 32</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>31</mn></msup></mrow><annotation encoding="application/x-tex">180/2^31</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.381903171539306640625</mn><mi>e</mi><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">8.381903171539306640625e-8</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>90.0</mn></mrow><annotation encoding="application/x-tex">-90.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>90.0</mn><annotation encoding="application/x-tex">90.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/LON</strong></p>
+<blockquote>
+<p>description: Longitude in WGS-84, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 32</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>31</mn></msup></mrow><annotation encoding="application/x-tex">180/2^31</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.381903171539306640625</mn><mi>e</mi><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">8.381903171539306640625e-8</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>90.0</mn></mrow><annotation encoding="application/x-tex">-90.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>90.0</mn><annotation encoding="application/x-tex">90.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/VX</strong></p>
+<blockquote>
+<p>description: Velocity in X direction, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8192.0</mn></mrow><annotation encoding="application/x-tex">-8192.0</annotation></semantics></math></p>
+<p><code>&lt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8191.75</mn><annotation encoding="application/x-tex">8191.75</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/VY</strong></p>
+<blockquote>
+<p>description: Velocity in Y direction, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/AX</strong></p>
+<blockquote>
+<p>description: Acceleration in X direction, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>MTI/IST/AY</strong></p>
+<blockquote>
+<p>description: Acceleration in Y direction, in two’s complement.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m/s</p>
+<p>unit: &quot;m/s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>MTI/TTT - Time of Track Termination</strong></p>
+<blockquote>
+<p>description: Currently scheduled time of track termination if no more
+input
+data is received for updating this track. The time of track
+termination is an absolute time stamp in the form of elapsed
+time since last midnight, expressed as UTC.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 24</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">1/2^7</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.8125</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">7.8125e-3</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The track service end message containing the I062/080/TSE set to 1
+(last message transmitted to the user for the track) is provided by an
+SDPS in a single message. To address the case that the TSE message is
+lost e.g. due to a UDP connection, each surveillance data consumer needs
+a timeout mechanism to address tracks for which no termination message
+is received. The provision of the time of track termination supports a
+proper setting of the applicable timeout.</li>
+<li>Usually, a plot updating a track either has no impact or prolongs
+the time of track termination. In case of ADS-B when for a static target
+beginning to move the position squitter period changes from 5s to 0.5s,
+the time of track termination may be reduced. The time of track
+termination provides a means for analysis on the proper handling of such
+circumstances.</li>
+<li>The time of track termination can be used for synchronization of the
+track store of a slave tracker with the master tracker, where only the
+master tracker is allowed to schedule the time of track termination
+within the slave. Thus, the time of track termination ensures that the
+slave tracker terminates all tracks, which are no longer supported by
+the master tracker.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MTI/EXM3A - Expired Mode 3/A Code</strong></p>
+<blockquote>
+<p>description: This item provides the expired Mode 3/A Code after
+I062/060, Track Mode 3/A
+Code, has been removed from the track.
+</p>
+<p>Group</p>
+<blockquote>
+<p>Spare bits: 4</p>
+<p><strong>MTI/EXM3A/EXM3A - Expired Mode 3/A</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 12</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The term &quot;expired” means that the age of the data is above a system
+dependent threshold for operational applications, but the data is still
+required for internal purposes.</li>
+<li>A potential use case for this item is that for track-to-track
+fusion, the expired information of the input track can be
+preserved.</li>
+<li>This item shall only be present after I062/060 has been removed from
+the target report.</li>
+<li>The period for how long this item is included is implementation
+dependent and shall be described in the system ICD.</li>
+<li>The age of this item is given by I062/295/MDA, identical as for the
+non-expired case.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MTI/EXADDR - Expired Target Address</strong></p>
+<blockquote>
+<p>description: This item provides the expired Target Address after
+I062/380/SI#1,
+Target Address, has been removed from the track.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 24</p>
+<p>Raw Content</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The term &quot;expired” means that the age of the data is above a system
+dependent threshold for operational applications, but the data is still
+required for internal purposes.</li>
+<li>A potential use case for this item is that for track-to-track
+fusion, the expired information of the input track can be
+preserved.</li>
+<li>This item shall only be present after I062/380/SI#1 has been removed
+from the target report.</li>
+<li>The period for how long this item is included is implementation
+dependent and shall be described in the system ICD.</li>
+<li>The age of this item is given by I062/REF/MOI/ATAD, identical as for
+the non-expired case.</li>
+</ul>
+</blockquote>
+</blockquote>
+<p><strong>MTI/EXTID - Expired Target Identification</strong></p>
+<blockquote>
+<p>description: This item provides the expired Target Identification
+after I062/380/SI#2,
+Target Identification, has been removed from the track.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 48</p>
+<p>Raw Content</p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>The term &quot;expired” means that the age of the data is above a system
+dependent threshold for operational applications, but the data is still
+required for internal purposes.</li>
+<li>A potential use case for this item is that for track-to-track
+fusion, the expired information of the input track can be
+preserved.</li>
+<li>This item shall only be present after I062/380/SI#2 has been removed
+from the target report.</li>
+<li>The period for how long this item is included is implementation
+dependent and shall be described in the system ICD.</li>
+<li>The age of this item is given by I062/REF/MOI/ATID, identical as for
+the non-expired case.</li>
+</ul>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>GEN62 - Generic Category 062 Data</strong></p>
+<blockquote>
+<p>definition: Placeholder for the addition of information to Category
+062,
+even if all bits of the Item Indicator are allocated.
+</p>
+<p>Compound</p>
+<blockquote>
+<p><em>Spare</em></p>
+</blockquote>
+<p>Notes:</p>
+<blockquote>
+<ul>
+<li>For this version of the specification no Sub-Items have been defined
+for this Item.</li>
+<li>The definition of additional subitems to I062/REF/GEN62 is the
+responsibility of the AMG and shall be agreed upon prior to
+implementation.</li>
+</ul>
+</blockquote>
+</blockquote>
+</blockquote>
+</body>
+</html>
