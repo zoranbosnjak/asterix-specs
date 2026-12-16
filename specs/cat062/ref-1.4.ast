@@ -32,6 +32,15 @@ compound 1
                 LTN "Local Track Number"
                     element 16
                         raw
+        remark
+            Notes:
+
+                - The item I062/REF/MOI/INPS provides a more comprehensive alternative
+                  in characterizing the input to the SDPS, in particular allowing also
+                  input from another SDPS (track-to-track fusion).
+
+                - The up-to-date list of SACs is published on the EUROCONTROL
+                  Web Site (http://www.eurocontrol.int).
     CSN "Contributing Sensors No Local Tracknumbers"
         definition
             List of Sensors contributing to the system track and not providing
@@ -58,6 +67,15 @@ compound 1
                             7: Mode S Roll-Call + PSR
                             8: ADS-B
                             9: WAM
+        remark
+            Notes:
+
+                - The item I062/REF/MOI/INPS provides a more comprehensive alternative
+                  in characterizing the input to the SDPS, in particular allowing also
+                  input from another SDPS (track-to-track fusion).
+
+                - The up-to-date list of SACs is published on the EUROCONTROL
+                  Web Site (http://www.eurocontrol.int).
     TVS "Calculated Track Velocity Relative to System Reference Point"
         definition
             Calculated track velocity expressed in Cartesian co-ordinates
@@ -179,7 +197,7 @@ compound 1
             Notes:
 
                 - The information of the Lateral Navigation Mode LNAV complements
-                  the already existing Navigation Modes in Data Item I062/380/SF#7.
+                  the already existing Navigation Modes in Data Item I062/380/SI#7.
 
                 - I062/REF/STS/DAD indicates a service wide duplicate address status
                   detected by the SDPS. This means that the SDPS provides CAT062
@@ -225,19 +243,19 @@ compound 1
                 remark
                     Notes:
 
-                        - The ADS-B Version Number is contained in Data Item I062/380/SF#11/VN.
+                        - The ADS-B Version Number is contained in Data Item I062/380/SI#11/VN.
 
                         - Since in this edition of the REF I062/REF/PS3 is the only Element
-                          in this Item, the Element Populated Bit strictly would not be be
+                          in this Item, the Element Populated Bit strictly would not be
                           necessary. However, if in a future edition use is made of the Spare
                           Bits, the Element Populated Bit becomes important.
 
                         - For ADS-B Version 3 systems as defined in ED-102B/DO-260C (Ref. [5],
                           as defined in the core Specification of Category 062), the values
                           have been re-defined. I062/REF/PS3 is to be used exclusively for
-                          Version 3 ADS-B systems as defined in I062/380/SF#11/VN. For ADS-B
+                          Version 3 ADS-B systems as defined in I062/380/SI#11/VN. For ADS-B
                           systems with a version number below 3, the PS shall be encoded in
-                          Data Item I062/380/SF#11/STAT. However, since values have been
+                          Data Item I062/380/SI#11/STAT. However, since values have been
                           re-defined in ADS-B Version 3, mapping is required to ensure that
                           information is not lost in systems not yet capable to decode this
                           Edition of Category 062. This mapping shall be done according to
@@ -247,7 +265,7 @@ compound 1
                             0 (No Emergency/not reported)   0 (No Emergency/not reported)
                             1 (General emergency)           1 (General emergency)
                             2 (UAS/RPAS Lost Link)          4 (No communication)
-                            3 (MInimum fuel)                3 (Minimum fuel)
+                            3 (Minimum fuel)                3 (Minimum fuel)
                             4 (No communication)            4 (No communication)
                             5 (Unlawful interference)       5 (Unlawful interference)
                             6 (Aircraft in distress -       1 (General emergency)
@@ -326,26 +344,25 @@ compound 1
                                 element 6
                                     raw
                     spare 5
-        remark
-            Notes:
+                remark
+                    Notes:
 
-                - TABS is the “Traffic Awareness Beacon System” as defined by
-                  ETSO-C199 / TSO-C199.
+                        - TABS is the “Traffic Awareness Beacon System” as defined by
+                          ETSO-C199 / TSO-C199.
 
-                - PW contains the nearest minimum transmit power (in Watts) at
-                  the antenna port. The nearest minimum setting in this field
-                  would be rounded down from the actual design value. For example,
-                  if the avionics is designed to transmit at 100W out of the antenna
-                  port, the encoded value in this field would be for 70W (decimal 1).
+                        - TPW contains the nearest minimum transmit power (in Watts) at
+                          the antenna port. The nearest minimum setting in this field
+                          would be rounded down from the actual design value. For example,
+                          if the avionics is designed to transmit at 100W out of the antenna
+                          port, the encoded value in this field would be for 70W (decimal 1).
 
-                - Bit-12 shall be set to 1 when the aircraft transmits the maximum
-                  encodable value (i.e. 31 representing a TAO greater than 58m).
-                  In this case TAO#VAL shall be set to the maximum encodable TAO
-                  (i.e. 58m).
+                        - Bit-12 shall be set to 1 when the aircraft transmits the maximum
+                          encodable value (i.e. 31 representing a TAO greater than 58m).
+                          In this case TAO#VAL shall be set to the maximum encodable TAO
+                          (i.e. 58m).
 
-                - The TAO is measured along the longitudinal axis of the aircraft
-                  from the forward end.
-
+                        - The TAO is measured along the longitudinal axis of the aircraft
+                          from the forward end.
             UAS "UAS/RPAS Status"
                 group
                     MUO "Manned / Unmanned Operation"
@@ -357,7 +374,7 @@ compound 1
                                         1: Element populated
                             VAL "Value"
                                 element 1
-                                    table:
+                                    table
                                         0: Manned Operation
                                         1: Unmanned Operation
                     DAA "Detect and Avoid Capabilities"
@@ -389,7 +406,7 @@ compound 1
                     spare 1
             CASS "Collision Avoidance System Status"
                 group
-                    SVH "Sense Vertical & Horizontal
+                    SVH "Sense Vertical & Horizontal"
                         group
                             EP "Element Populated Bit"
                                 element 1
@@ -403,7 +420,7 @@ compound 1
                                         1: Horizontal Only
                                         2: Blended
                                         3: Vertical Only or Horizontal Only per intruder
-                    CATC "CAS Type & Capability
+                    CATC "CAS Type & Capability"
                         group
                             EP "Element Populated Bit"
                                 element 1
@@ -464,6 +481,11 @@ compound 1
                         Age of System Calculated Separation Minimum (I062/REF/MOI/SI#24).
                     element 8
                         unsigned quantity 1/2^2 "s"
+                    remark
+                        Note:
+                            - The calculation of the System Calculated Separation Minimum and
+                              its age is implementation dependent and shall be described in the
+                              system ICD.
                 AM5I "Age of Mode 5 Interrogation"
                     description
                         Age of Mode 5 Interrogation.
@@ -628,7 +650,7 @@ compound 1
                                     1: QNH correction applied
                         CTBA ""
                             element 15
-                                signed quantity 25 "ft" >= -1500 <= 15000
+                                signed quantity 25 "ft" >= -1500 <= 150000
                     remark
                         Notes:
 
@@ -668,7 +690,7 @@ compound 1
                                         1: Local track number
                                         2: Address Type & Address Extension Number
                             IDN "Identification Number"
-                                case MOI/TIDN
+                                case MOI/INPS/TIDN
                                     0:
                                         group
                                             spare 16
@@ -677,19 +699,21 @@ compound 1
                                             unsigned integer
                                     2:
                                         group
-                                            EP "ATP Element Populated Bit"
-                                                element 1
-                                                    table
-                                                        0: Element not populated
-                                                        1: Element populated
-                                            VAL "Address Type Values"
-                                                element 3
-                                                    table
-                                                        0: 24-Bit ICAO address
-                                                        1: 24-Bit Non-ICAO address
-                                                        2: Surface vehicle address
-                                                        3: Anonymous address
-                                                        4: Fixed ADS-B Beacon
+                                            ATP "Address Type"
+                                                group
+                                                    EP "ATP Element Populated Bit"
+                                                        element 1
+                                                            table
+                                                                0: Element not populated
+                                                                1: Element populated
+                                                    VAL "Address Type Values"
+                                                        element 3
+                                                            table
+                                                                0: 24-Bit ICAO address
+                                                                1: 24-Bit Non-ICAO address
+                                                                2: Surface vehicle address
+                                                                3: Anonymous address
+                                                                4: Fixed ADS-B Beacon
                                             AEN "Address Extension Number"
                                                 element 4
                                                     unsigned integer
@@ -777,7 +801,7 @@ compound 1
                               Web Site (http://www.eurocontrol.int).
                 FPVHR "Fractional Part of Velocity (High Resolution)"
                     description
-                        Fractional Part of Cartesian Velocity in two’s complement.
+                        Fractional Part of Cartesian Velocity (High Resolution).
                     group
                         DVX "FPVHR in X Direction"
                             element 8
@@ -837,7 +861,7 @@ compound 1
                     description
                         Category of the target.
                     extended
-                        TYP ""
+                        TYP "Target Type"
                             element 4
                                 table
                                     0: Information not available
@@ -848,14 +872,14 @@ compound 1
                                     5: Ultralight/handglider/paraglider
                                     6: Parachutist/skydiver
                                     7: Surface vehicle
-                        WGT ""
+                        WGT "Target Weight"
                             element 4
                                 table
                                     0: Information not available
                                     1: Light aircraft ≤ 7000 kg
                                     2: 7000 kg < medium aircraft < 136000 kg
                                     3: 136000 kg ≤ heavy aircraft
-                        PLT ""
+                        PLT "Pilot Status"
                             element 2
                                 table
                                     0: Information not available
@@ -955,7 +979,7 @@ compound 1
                             - The Meridian Convergence is the angle with respect to geographic
                               North of a projected vector minus the angle with respect to
                               geographic North of the unprojected vector mapped to the range
-                              [-180, 180].
+                              [-180, 180[.
 
                             - Point scale factor and meridian convergence is applied to compute
                               the track velocity vector relative to system reference point
@@ -1013,7 +1037,7 @@ compound 1
                                 description
                                     Longitude in WGS-84, in two’s complement.
                                 element 32
-                                    signed quantity 180/2^31 "°" >= -90 <= 90
+                                    signed quantity 180/2^31 "°" >= -180 < 180
                             VX ""
                                 description
                                     Velocity in X direction, in two’s complement.
@@ -1028,12 +1052,12 @@ compound 1
                                 description
                                     Acceleration in X direction, in two’s complement.
                                 element 8
-                                    signed quantity 1/2^2 "m/s"
+                                    signed quantity 1/2^2 "m/s²"
                             AY ""
                                 description
                                     Acceleration in Y direction, in two’s complement.
                                 element 8
-                                    signed quantity 1/2^2 "m/s"
+                                    signed quantity 1/2^2 "m/s²"
                 TTT "Time of Track Termination"
                     description
                         Currently scheduled time of track termination if no more input
@@ -1075,7 +1099,7 @@ compound 1
                         spare 4
                         EXM3A "Expired Mode 3/A"
                             element 12
-                                raw
+                                string octal
                     remark
                         Notes:
 
@@ -1123,7 +1147,7 @@ compound 1
                         This item provides the expired Target Identification after I062/380/SI#2,
                         Target Identification, has been removed from the track.
                     element 48
-                        raw
+                        string icao
                     remark
                         Notes:
 
