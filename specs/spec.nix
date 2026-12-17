@@ -6,8 +6,6 @@
 }:
 
 let
-  to-pdf = import ../to-pdf/default.nix { inherit packages; inShell = false; };
-
   name = "asterix-${catnumber}-${spectype}-${edition}";
   src = builtins.readFile
     (./. + "/cat" + catnumber + ("/" + spectype) + "-" + edition + ".ast" );
@@ -20,7 +18,6 @@ let
 
   deps = with packages; [
     pandoc
-    to-pdf
   ];
 
 in with packages; runCommand name
@@ -52,9 +49,6 @@ in with packages; runCommand name
         -f native -t html $out/definition.pandoc.native \
         -o $out/definition.html --embed-resources --standalone \
         --css=${style1} --css=${style2}
-
-    echo "create pdf"
-    to-pdf $out/definition.pandoc.native $out/definition.pdf
 
     echo "create internal"
     ${aspecs}/bin/aspecs convert --input-ast --output-internal ${orig} \

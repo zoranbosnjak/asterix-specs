@@ -20,7 +20,7 @@ This project contains:
 * [asterix definitions](/specs.html) in *zero overhead* custom text based [format](/syntax.html);
 * [aspecs](/aspecs.html) to validate and convert specifications between formats;
 * auto-generated specifications in *JSON* format;
-* auto-generated specifications in *HTML* and *PDF* format;
+* auto-generated specifications in *HTML* format;
 * formal description of asterix [structure](/struct.html);
 
 ## Asterix definitions

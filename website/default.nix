@@ -13,8 +13,6 @@ let
   aspecs = import ../aspecs/default.nix { inherit  packages; inShell = false; };
   aspecsStatic = import ../aspecs/default.nix { inherit packages; inShell = false; static = true; };
 
-  to-pdf  = import ../to-pdf/default.nix { inherit packages; inShell = false; };
-
   specs = import ../specs/default.nix { inherit packages;};
 
   site = haskellPackages.callCabal2nix "website" ./. { };
@@ -35,7 +33,6 @@ let
   env = packages.stdenv.mkDerivation rec {
     name = "website-devel-environment";
     buildInputs = site.env.nativeBuildInputs ++ [
-      to-pdf
     ];
     shellHook = envVars;
   };
@@ -54,7 +51,6 @@ let
       mkdir -p $out/bin
       ln -s ${aspecs}/bin/aspecs $out/bin/aspecs
       ln -s ${aspecsStatic}/bin/aspecs $out/bin/aspecs-static
-      ln -s ${to-pdf}/bin/to-pdf $out/bin/to-pdf
 
       cp ${specs}/manifest.json $out/manifest.json
 

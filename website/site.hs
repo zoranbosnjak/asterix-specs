@@ -74,7 +74,7 @@ main = do
                     src = specs ++ "/" ++ dst
 
                 -- copy specs files in various formats
-                forM_ ["ast", "txt", "json", "pandoc.native", "html", "pdf"] $ \fmt -> do
+                forM_ ["ast", "txt", "json", "pandoc.native", "html"] $ \fmt -> do
                     create [ fromFilePath (dst ++ fmt) ] $ do
                         route idRoute
                         compile $ do

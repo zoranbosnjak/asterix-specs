@@ -29,7 +29,6 @@ $for(cats)$
     [[txt](/specs/cat$n$/cats/cat$ed$/definition.txt)]
     [[json](/specs/cat$n$/cats/cat$ed$/definition.json)]
     [[pandoc](/specs/cat$n$/cats/cat$ed$/definition.pandoc.native)]
-    [[pdf](/specs/cat$n$/cats/cat$ed$/definition.pdf)]
     [[html](/specs/cat$n$/cats/cat$ed$/definition.html)]
 $endfor$
 $endif$
@@ -42,7 +41,6 @@ $for(refs)$
     [[txt](/specs/cat$n$/refs/ref$ed$/definition.txt)]
     [[json](/specs/cat$n$/refs/ref$ed$/definition.json)]
     [[pandoc](/specs/cat$n$/refs/ref$ed$/definition.pandoc.native)]
-    [[pdf](/specs/cat$n$/refs/ref$ed$/definition.pdf)]
     [[html](/specs/cat$n$/refs/ref$ed$/definition.html)]
 $endfor$
 $endif$
@@ -61,5 +59,4 @@ Format description:
 * *txt* reformated source file, generated from ast
 * *json* representation, generated from ast
 * *pandoc* native documentation format
-* *pdf* documentation, generated from pandoc
 * *html* documentation, generated from pandoc

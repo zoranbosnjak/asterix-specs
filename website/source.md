@@ -34,10 +34,6 @@ definitions are:
 - [aspecs/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/aspecs):
   Implementation of [specs related tool](/aspecs.html).
 
-- [to-pdf/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/to-pdf):
-  PDF documentation generator, a simple wrapper
-  around [pandoc](https://pandoc.org/) tool.
-
 - [website/](https://github.com/zoranbosnjak/asterix-specs/tree/HEAD/website):
   Implementation of this web site.
 
