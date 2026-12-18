@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>asterix specification</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body {
+    color: #2B332E;
+    background: #FFFFFF;
+    font-size: 16px;
+    font-size: 1.0rem;
+    max-width: 960px;
+    padding: 0px 80px 25px;
+    font-family: 'Lucida Grande', 'Lucida Sans Unicode', 'DejaVu Sans', sans-serif;
+}
+
+div#logo {
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    padding: 0px 0px 10px;
+}
+
+header {
+    border-bottom: 0.2rem solid #000;
+    padding: 0px 0px 25px;
+}
+
+nav {
+    font-family: monospace;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+a:link {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+A:visited {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #CC3333;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+footer {
+    text-align: right;
+    margin-top: 3rem;
+    padding: 1.2rem 0;
+    border-top: 0.2rem solid #000;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+code {
+    background-color: rgb(250, 250, 250);
+    border: 1px solid rgb(200, 200, 200);
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+pre code {
+    display: block;
+    padding: 8px;
+    margin-bottom: 2em;
+}
+
+img {
+  max-width: 800px;
+  display: block;
+}
+
+</style>
+  <style type="text/css">a.sourceLine { display: inline-block; line-height: 1.25; }
+a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
+a.sourceLine:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode { white-space: pre; position: relative; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+code.sourceCode { white-space: pre-wrap; }
+a.sourceLine { text-indent: -1em; padding-left: 1em; }
+}
+pre.numberSource a.sourceLine
+  { position: relative; left: -4em; }
+pre.numberSource a.sourceLine::before
+  { content: attr(title);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; pointer-events: all; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {  }
+@media screen {
+a.sourceLine::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">asterix specification</h1>
+</header>
+<h1>Asterix expansion 020 - Multilateration Target Reports
+Expansion</h1>
+<p><strong>category</strong>: 020</p>
+<p><strong>edition</strong>: 1.5</p>
+<p><strong>date</strong>: 2025-07-02</p>
+<h2>Preamble</h2>
+<p><em>None</em></p>
+<h2>Variation</h2>
+<p>Compound 1</p>
+<blockquote>
+<p><strong>PA - Position Accuracy</strong></p>
+<blockquote>
+<p>definition: Standard Deviation of Position
+</p>
+<p>Compound 1</p>
+<blockquote>
+<p><strong>PA/DOP - DOP of Position</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>PA/DOP/X - DOP Along X Axis</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/DOP/Y - DOP Along Y Axis</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/DOP/XY - DOP Covariance Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>DOP Covariance Component (DOP-xy) = sign {HDOPxy} * sqrt {abs
+(HDOPxy)}</li>
+<li>&quot;Maximum value&quot; means Maximum value or above.</li>
+<li>From Edition 1.4 of this specification Data Item &quot;High Precision
+DOP&quot; has een defined. To prevent incompatibilities in receiving systems,
+the &quot;High Precision DOP&quot; does not replace this &quot;DOP of Position&quot; Data
+Item but provide additional information. Decoders using this &quot;DOP of
+Position&quot; Data Item shall continue to provide this Data Item.</li>
+</ol>
+</blockquote>
+<p><strong>PA/SDC - Standard Deviation of Position
+(Cartesian)</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>PA/SDC/X - Standard Deviation of X-Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m</p>
+<p>unit: &quot;m&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/SDC/Y - Standard Deviation of Y-Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m</p>
+<p>unit: &quot;m&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/SDC/COV - XY Covariance Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/2^2</annotation></semantics></math>
+m ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>
+m</p>
+<p>unit: &quot;m&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>XY covariance component = sign {Cov(X,Y)} * sqrt {abs [Cov
+(X,Y)]}</li>
+<li>&quot;Maximum value&quot; means Maximum value or above.</li>
+</ol>
+</blockquote>
+<p><strong>PA/SDH - Standard Deviation of Geometric Height
+(WGS-84)</strong></p>
+<blockquote>
+<p>definition: Standard deviation of Geometric Height of the target
+expressed in WGS-84.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+ft ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.0</mn><annotation encoding="application/x-tex">1.0</annotation></semantics></math>
+ft</p>
+<p>unit: &quot;ft&quot;</p>
+</blockquote>
+<p>Maximum value means maximum value or above.</p>
+</blockquote>
+<p><strong>PA/SDW - Standard Deviation of Position (WGS-84)</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>PA/SDW/LAT - Standard Deviation of Latitude
+Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>25</mn></msup></mrow><annotation encoding="application/x-tex">180/2^25</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.36441802978515625</mn><mi>e</mi><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5.36441802978515625e-6</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/SDW/LON - Standard Deviation of Longitude
+Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>25</mn></msup></mrow><annotation encoding="application/x-tex">180/2^25</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.36441802978515625</mn><mi>e</mi><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5.36441802978515625e-6</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>PA/SDW/COV - Lat/Long Covariance Component</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>180</mn><mi>/</mi><msup><mn>2</mn><mn>25</mn></msup></mrow><annotation encoding="application/x-tex">180/2^25</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.36441802978515625</mn><mi>e</mi><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5.36441802978515625e-6</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>WGS-84 covariance component = sign {Cov(Lat,Long)} * sqrt {abs [Cov
+(Lat,Long)]}</li>
+<li>&quot;Maximum value&quot; means Maximum value or above.</li>
+</ol>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>GVV - Ground Velocity Vector</strong></p>
+<blockquote>
+<p>definition: Ground Speed and Track Angle elements of Ground Velocity
+Vector.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>GVV/RE - Range Exceeded Indicator</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Value in defined range
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Value exceeds defined range
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>GVV/GS - Ground Speed</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 15</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">1/2^14</annotation></semantics></math>
+NM/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.103515625</mn><mi>e</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">6.103515625e-5</annotation></semantics></math>
+NM/s</p>
+<p>unit: &quot;NM/s&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0</mn><annotation encoding="application/x-tex">0.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.0</mn><annotation encoding="application/x-tex">2.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>GVV/TA - Track Angle</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>16</mn></msup></mrow><annotation encoding="application/x-tex">360/2^16</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.4931640625</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5.4931640625e-3</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>The RE-Bit, if set, indicates that the value to be transmitted is
+beyond the range defined for this specific data item and the applied
+technology. In this case the Ground Speed contains the maximum value
+defined and the RE-bit indicates that the actual value is greater than
+the value contained in the field.</li>
+<li>The True North is the geographical north at the position of the
+aircraft.</li>
+<li>This Data Item should be populated by the Ground Velocity Vector as
+calculated by the Multilateration System.</li>
+</ol>
+</blockquote>
+<p><strong>GVA - Ground Velocity Accuracy</strong></p>
+<blockquote>
+<p>definition: Accuracy of the Ground Speed and Track Angle elements of
+Ground Velocity Vector.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>GVA/GSSD - Standard Deviation of the Ground
+Speed</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>14</mn></msup></mrow><annotation encoding="application/x-tex">1/2^14</annotation></semantics></math>
+NM/s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.103515625</mn><mi>e</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">6.103515625e-5</annotation></semantics></math>
+NM/s</p>
+<p>unit: &quot;NM/s&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0</mn><annotation encoding="application/x-tex">0.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5625</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1.5625e-2</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>GVA/TASD - Standard Deviation of the Track Angle</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>360</mn><mi>/</mi><msup><mn>2</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">360/2^12</annotation></semantics></math>
+° ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.7890625</mn><mi>e</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">8.7890625e-2</annotation></semantics></math>
+°</p>
+<p>unit: &quot;°&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0</mn><annotation encoding="application/x-tex">0.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22.5</mn><annotation encoding="application/x-tex">22.5</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Maximum value indicates maximum value or above.</p>
+</blockquote>
+<p><strong>TRT - Time of ASTERIX Report Transmission</strong></p>
+<blockquote>
+<p>definition: Time of the transmission of the ASTERIX category 020
+report in
+the form of elapsed time since last midnight, expressed as UTC.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 24</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">1/2^7</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7.8125</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">7.8125e-3</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+<p>NOTE: The time of ASTERIX report transmission value is reset to zero
+at every midnight. The Time of Report Transmission is the time used as a
+reference for the different data-ages provided in DA.</p>
+</blockquote>
+<p><strong>DA - Data Ages</strong></p>
+<blockquote>
+<p>definition: Age of specific data-items or subfields at the Time of
+Report
+Transmission provided in TRT.
+</p>
+<p>Compound</p>
+<blockquote>
+<p><strong>DA/SPI - Special Position Identification Age</strong></p>
+<blockquote>
+<p>definition: Age of the Special Position Information (SPI) information
+transmitted in data item I020/020 SPI field.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/TI - Target Identification Age</strong></p>
+<blockquote>
+<p>definition: Age of the Target Identification information transmitted
+in data item I020/245.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MBD - BDS Register Data Age</strong></p>
+<blockquote>
+<p>definition: Age for the BDS Register Data data extracted from
+aircraft
+transponder as transmitted in Data item I020/250.
+</p>
+<p>Repetitive</p>
+<p>Regular, 1 byte(s) REP field size.</p>
+<p>Group</p>
+<blockquote>
+<p><strong>DA/MBD/BDS1 - Comm B Data Buffer Store 1 Address</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MBD/BDS2 - Comm B Data Buffer Store 2 Address</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Raw Content</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MBD/MBA - Age of the Information in the BDS
+Report</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>DA/M3A - Mode-3/A Code Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/070.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/FL - Flight Level Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/090.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/FS - Flight Status Age</strong></p>
+<blockquote>
+<p>definition: Age of the Flight Status information transmitted in data
+item I020/230 STAT subfield.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/GH - Geometric / Measured Height Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/105
+or in data item I020/110.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/TA - Target Address Age</strong></p>
+<blockquote>
+<p>definition: Age of the Target Address information transmitted in data
+item I020/220.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MC - Mode C Code Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/100.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MSS - Mode-S Specific Service Capability Age</strong></p>
+<blockquote>
+<p>definition: Age of the Mode-S Specific Service Capability information
+transmitted in data item I020/230 MSSC subfield.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/ARC - Altitude Reporting Capability Age</strong></p>
+<blockquote>
+<p>definition: Age of the Altitude reporting capability information
+transmitted in item I020/230 ARC subfield.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/AIC - Aircraft Identification Capability Age</strong></p>
+<blockquote>
+<p>definition: Age of the Aircraft Identification Capability information
+transmitted in data item I020/230 AIC subfield.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/M2 - Mode-2 Code Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/050.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/M1 - Mode-1 Code Age</strong></p>
+<blockquote>
+<p>definition: Age of information transmitted in data item I020/055.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/ARA - ACAS Resolution Advisory Age</strong></p>
+<blockquote>
+<p>definition: Age of the ACAS Advisory Report transmitted in data item
+I020/260.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/VI - Vehicle Fleet Identification Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/300.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+<p><strong>DA/MSG - Pre-programmed Message Age</strong></p>
+<blockquote>
+<p>definition: Age of the information transmitted in data item I020/310.
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 8</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+s ≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math>
+s</p>
+<p>unit: &quot;s&quot;</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>In all subfields, the age is the time delay since the latest update
+received from the target.</li>
+<li>The ages are provided in reference to the time of the Target Report
+Transmission (TRT) provided in the message.</li>
+<li>In all the subfields, the maximum value indicates &quot;maximum value or
+above&quot;.</li>
+<li>If the data-item is not transmitted in the target report the
+corresponding age is not transmitted.</li>
+<li>The Target Address is considered as received if either it has been
+received in clear in a message or if it has been used to decode a
+message associated to the target.</li>
+</ol>
+</blockquote>
+<p><strong>HPDOP - High Precision Dilution of Position</strong></p>
+<blockquote>
+<p>definition: Dilution of Precision of the reported Multilateration
+Position in High Precision.
+</p>
+<p>Group</p>
+<blockquote>
+<p><strong>HPDOP/X - HPDOP Along X Axis</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">1/2^8</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.90625</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3.90625e-3</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0</mn><annotation encoding="application/x-tex">0.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>256.0</mn><annotation encoding="application/x-tex">256.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>HPDOP/Y - HPDOP Along Y Axis</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Unsigned quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">1/2^8</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.90625</mn><mi>e</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3.90625e-3</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0</mn><annotation encoding="application/x-tex">0.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>256.0</mn><annotation encoding="application/x-tex">256.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+<p><strong>HPDOP/XY - HPDOP Pearson Correlation Coefficient</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 16</p>
+<p>Signed quantity</p>
+<p>LSB =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">1/2^15</annotation></semantics></math>
+≈
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.0517578125</mn><mi>e</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3.0517578125e-5</annotation></semantics></math>
+</p>
+<p>unit: &quot;&quot;</p>
+<p><code>&gt;=</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.0</mn></mrow><annotation encoding="application/x-tex">-1.0</annotation></semantics></math></p>
+<p><code>&lt;</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.0</mn><annotation encoding="application/x-tex">1.0</annotation></semantics></math></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>DOP &quot;Pearson Correlation Coefficient&quot; ρ(X,Y) = DOPxy / (DOPx * DOPy)
+where DOPxy is the DOP Covariance Component.</li>
+<li>&quot;Maximum value&quot; means Maximum value or above.</li>
+<li>To prevent incompatibilities with existing decoders, this Data Item
+does not replace the &quot;DOP of Position&quot; in Data Item PA, Position
+Accuracy, Subfield #1. Encoders providing &quot;DOP of Position&quot; in Data Item
+PA, Position Accuracy, Subfield #1 shall continue to do so.</li>
+</ol>
+</blockquote>
+<p><strong>STRD - Supplementary Target Report Descriptor</strong></p>
+<blockquote>
+<p>definition: Target report descriptor supplementary to I020/020.
+</p>
+<p>Extended</p>
+<blockquote>
+<p><strong>STRD/ADSBCAP - ADS-B Capability Reported by the
+Target</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 4</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+ADS-B Version 0
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+ADS-B Version 1
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+ADS-B Version 2
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B Version 3
+</dd>
+<dt><code>4</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>5</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>6</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>7</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>8</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>9</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>10</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>11</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>12</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>13</code>:</dt>
+<dd>
+Reserved for future use
+</dd>
+<dt><code>14</code>:</dt>
+<dd>
+No ADS-B
+</dd>
+<dt><code>15</code>:</dt>
+<dd>
+Information not available
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP40 - EHS Capability of the Target for BDS
+4,0</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STRD/EHSCAP40/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP40/VAL - EHS Capability for BDS 4,0</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Target cannot provide BDS 4,0
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Target can provide BDS 4,0
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP50 - EHS Capability of the Target for BDS
+5,0</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STRD/EHSCAP50/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP50/VAL - EHS Capability for BDS 5,0</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Target cannot provide BDS 5,0
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Target can provide BDS 5,0
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP60 - EHS Capability of the Target for BDS
+6,0</strong></p>
+<blockquote>
+<p>Group</p>
+<blockquote>
+<p><strong>STRD/EHSCAP60/EP - Element Populated Bit</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Element not populated
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Element populated
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/EHSCAP60/VAL - EHS Capability for BDS 6,0</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 1</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Target cannot provide BDS 6,0
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Target can provide BDS 6,0
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/ATRPS - Active Transponder Side Indicator</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Transponder #1 (left side or single)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Transponder #2 (right side)
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+Transponder #3 (auxiliary or backup)
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/POSMT - Type of Message Used to Calculate the WAM
+Position</strong></p>
+<blockquote>
+<p>definition: Type of message used to calculate the WAM position in
+I020/041 or I020/042
+</p>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/GBSSRC - Source of the Information in
+I020/020/GBS</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/SPISRC - Source of the Information in
+I020/020/SPI</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/ATRPSSRC - Source of the Information in
+I020/020/ATRPS</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/M3ASRC - Source of the Information in
+I020/070</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/FLSRC - Source of the Information in
+I020/090</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/COMSRC - Source of the Position Information in
+I020/230/COM</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/ARCSRC - Source of the Position Information in
+I020/230/ARC</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/ACIDSRC - Source of the Information in
+I020/245</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><strong>STRD/ARASRC - Source of the Information in
+I020/260</strong></p>
+<blockquote>
+<blockquote>
+<p>Element</p>
+<p>bit size: 2</p>
+<p>Values:</p>
+<blockquote>
+<dl>
+<dt><code>0</code>:</dt>
+<dd>
+Information not available
+</dd>
+<dt><code>1</code>:</dt>
+<dd>
+Mode S message received passively (w/o interrogation)
+</dd>
+<dt><code>2</code>:</dt>
+<dd>
+Mode S message received in response to an active interrogation
+</dd>
+<dt><code>3</code>:</dt>
+<dd>
+ADS-B message
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+</blockquote>
+<p>Spare bits: 7</p>
+<p><em>(FX) - extension bit</em></p>
+</blockquote>
+<p>Note:</p>
+<p>ADSBCAP (bits-40/37) indicates if the target is ADS-B capable and, if
+yes, which version of the ADS-B system is installed.</p>
+<p>ADSBCAP =0 indicates that the target is ADS-B version 0 capable as
+defined in EUROCAE ED-102/RTCA DO-260.</p>
+<p>ADSBCAP =1 indicates that the target is ADS-B version 1 capable as
+defined in RTCA DO-260A for 1090 ES and DO-282 or DO-282A for UAT.</p>
+<p>ADSBCAP =2 indicates that the target is ADS-B version 2 capable as
+defined in EUROCAE ED-102A/RTCA DO-260B for 1090 ES and DO-282B for
+UAT.</p>
+<p>ADSBCAP =3 indicates that the target is ADS-B version 3 capable as
+defined in EUROCAE ED-102B/RTCA DO-260C for 1090 ES and DO-282C for
+UAT.</p>
+</blockquote>
+<p><strong>GEN20 - Generic Category 020 Data</strong></p>
+<blockquote>
+<p>definition: Placeholder for the addition of information to Category
+020 even if
+all bits of the Item Indicator are allocated.
+</p>
+<p>Compound</p>
+<blockquote>
+<p><em>Spare</em></p>
+</blockquote>
+<p>Notes:</p>
+<ol type="1">
+<li>For this version of the specification no Sub-Items have been defined
+for this Item.</li>
+<li>The definition of additional subitems to I020/REF/GEN20 is the
+responsibility of the AMG and shall be agreed upon prior to
+implementation.</li>
+</ol>
+</blockquote>
+</blockquote>
+</body>
+</html>
